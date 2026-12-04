@@ -24,7 +24,8 @@ public class AiAuditLookupService {
         permissions.require("AUDIT_VIEW");
         var page = PageRequest.of(0, 20, Sort.by("occurredAt").descending());
         var records = audits.findAll((root, query, builder) ->
-                        builder.equal(root.get("requestId"), requestId), page)
+                        requestId == null ? builder.equal(root.get("resourceType"),
+                                "AI_EXECUTION") : builder.equal(root.get("requestId"), requestId), page)
                 .stream()
                 .map(AuditCard::from)
                 .toList();

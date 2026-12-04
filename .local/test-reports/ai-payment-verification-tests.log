@@ -1,0 +1,5 @@
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+21:43:32.019 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 8.0.2.Final
+21:43:33.151 [main] INFO com.example.eshop.ai.service.AiToolExecutor -- AI read batch tool=PRODUCT_LIST service=catalog-service status=SUCCESS
+21:43:33.152 [main] INFO com.example.eshop.ai.service.AiToolExecutor -- AI read batch tool=MY_ORDERS service=order-service status=SUCCESS

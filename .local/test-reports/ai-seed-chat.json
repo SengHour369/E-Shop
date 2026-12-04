@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "check": "seed-backed en chatbot guidance",
+      "http": 200,
+      "passed": true,
+      "response": {
+        "conversationId": "37b1809a-db0b-4b1d-b676-0a5327c64992",
+        "mode": "CUSTOMER",
+        "cardType": "ConversationCard",
+        "suggestions": [],
+        "result": {
+          "executionId": null,
+          "requestId": "c4c02211-7233-4db7-b442-b14d2f3ba5e8",
+          "traceId": null,
+          "intent": "UNKNOWN",
+          "status": "SUCCESS",
+          "message": "Hello! If your payment QR code has expired, please do not use it to make a payment. \n\nBefore trying again, it's best to check the existing payment status for your order to see if it went through or needs to be refreshed. If you'd like, you can share your order number with me, and I can check the latest status for you so we can get a fresh, correct payment QR generated if needed!",
+          "errorCode": null,
+          "data": null
+        },
+        "presentation": null
+      }
+    },
+    {
+      "check": "seed-backed km chatbot guidance",
+      "http": 200,
+      "passed": true,
+      "response": {
+        "conversationId": "1d39279c-42c1-40e6-9f29-3f1abc52d179",
+        "mode": "CUSTOMER",
+        "cardType": "ConversationCard",
+        "suggestions": [],
+        "result": {
+          "executionId": null,
+          "requestId": "0cda4436-62d0-4f66-acbe-b9c3106c64a8",
+          "traceId": null,
+          "intent": "UNKNOWN",
+          "status": "SUCCESS",
+          "message": "កុំបង់ប្រាក់តាម QR ដែលបានផុតកំណត់នោះអី។ សូមពិនិត្យមើលស្ថានភាពទូទាត់របស់អ្នកជាមុនសិន មុននឹងស្នើសុំបង្កើតកូដ QR ថ្មី។ តើអ្នកចង់ឱ្យខ្ញុំជួយពិនិត្យមើលព័ត៌មាននៃការបញ្ជាទិញកាសឥតខ្សែនេះទេ? សូមផ្ដល់លេខបញ្ជាទិញរបស់អ្នកមកខ្ញុំ។",
+          "errorCode": null,
+          "data": null
+        },
+        "presentation": null
+      }
+    },
+    {
+      "check": "live catalog still uses PRODUCT_LIST",
+      "passed": true,
+      "http": 200,
+      "intent": "PRODUCT_LIST",
+      "productCount": 12
+    },
+    {
+      "check": "registered knowledge tool reads synthetic seed with honest source labels",
+      "passed": true,
+      "http": 200,
+      "response": {
+        "executionId": "8f2cd315-e697-4ccb-9b41-e7fa298d9d19",
+        "requestId": "c787be5e-1c6a-48a8-8fb5-738c29460ade",
+        "traceId": null,
+        "intent": "KNOWLEDGE_SEARCH",
+        "status": "SUCCESS",
+        "message": "Operation completed.",
+        "errorCode": null,
+        "data": {
+          "sources": [
+            {
+              "type": "synthetic_seed",
+              "title": "The payment QR for wireless headphones has expired."
+            },
+            {
+              "type": "synthetic_seed",
+              "title": "Show the payment QR for my order of wireless headphones."
+            },
+            {
+              "type": "synthetic_seed",
+              "title": "Has my refund for wireless headphones arrived?"
+            }
+          ],
+          "referenceOnly": true,
+          "answer": "Do not pay the expired QR. Check the existing payment status with Payment Service before requesting a replacement; a new QR must belong to the correct order and amount.",
+          "sourceVerified": false,
+          "reviewStatus": "DRAFT"
+        }
+      }
+    },
+    {
+      "check": "seed retrieval does not approve or modify database examples",
+      "passed": true,
+      "before": "APPROVED|8\nDRAFT|100004",
+      "after": "APPROVED|8\nDRAFT|100004"
+    },
+    {
+      "check": "running inference received synthetic seed references for routing",
+      "passed": true
+    },
+    {
+      "check": "running conversation model received synthetic seed references",
+      "passed": true
+    }
+  ],
+  "startedAt": "2026-10-25T18:17:57.699490+00:00",
+  "catalogStatus": 200,
+  "referenceContextLogs": [
+    "2026-10-25 18:17:57,952 INFO service=ai-inference requestId=c4c02211-7233-4db7-b442-b14d2f3ba5e8 traceId=- app.services.intent_service AI reference context phase=routing examples=3 synthetic=3",
+    "2026-10-25 18:17:59,782 INFO service=ai-inference requestId=req_c6fc1f8a-d3ba-4736-bb45-1b1b457ec549 traceId=- app.api.conversation AI reference context phase=conversation examples=3 synthetic=3",
+    "2026-10-25 18:18:04,346 INFO service=ai-inference requestId=0cda4436-62d0-4f66-acbe-b9c3106c64a8 traceId=- app.services.intent_service AI reference context phase=routing examples=3 synthetic=3",
+    "2026-10-25 18:18:05,930 INFO service=ai-inference requestId=req_d885eeec-eb99-4087-a563-2bc41a72722b traceId=- app.api.conversation AI reference context phase=conversation examples=3 synthetic=3"
+  ],
+  "passed": true
+}

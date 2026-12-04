@@ -22,6 +22,9 @@ import java.util.stream.Collectors;
 @Service
 public class AiKnowledgeService {
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private AiSeedReferenceService seedReferences;
+
     private final AiTrainingExampleService examples;
     private final JdbcTemplate jdbc;
     private final ObjectMapper mapper;
@@ -88,7 +91,14 @@ public class AiKnowledgeService {
     private JsonNode seedGuidance(String query){
         String language=query!=null&&query.codePoints().anyMatch(point->point>=0x1780&&point<=0x17ff)?"km":"en";
         var found=examples.retrieve(query,language);
-        if(found.isEmpty())return mapper.valueToTree(Map.of("answer","No approved knowledge is available.","sources",List.of()));
+        if(found.isEmpty()) {
+            var synthetic=seedReferences == null ? List.<Map<String,String>>of() : seedReferences.retrieve(query,language);
+            if(!synthetic.isEmpty()) return mapper.valueToTree(Map.of(
+                    "answer",synthetic.get(0).get("response"),"referenceOnly",true,
+                    "sourceVerified",false,"reviewStatus","DRAFT",
+                    "sources",synthetic.stream().map(example->Map.of("type","synthetic_seed","title",example.get("prompt"))).toList()));
+            return mapper.valueToTree(Map.of("answer","No approved knowledge is available.","sources",List.of()));
+        }
         return mapper.valueToTree(Map.of("answer",found.get(0).get("response"),"referenceOnly",true,
                 "sources",found.stream().map(example->Map.of("type","reviewed_training_example","title",example.get("prompt"))).toList()));
     }

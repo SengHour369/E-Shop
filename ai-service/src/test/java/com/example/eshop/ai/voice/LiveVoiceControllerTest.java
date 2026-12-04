@@ -61,6 +61,20 @@ class LiveVoiceControllerTest {
         assertThat(mapper.valueToTree(response.getBody()).path("modelResult").path("data").path("status").asText()).isEqualTo("PENDING");
         verify(commerce).tool(AiIntent.PAYMENT_GET_STATUS,args,"Bearer customer",key,conversation,request);
     }
+    @Test void callModelReceivesRealProductNamesAndFailureDiagnostics() throws Exception {
+        var args=mapper.readTree("{\"query\":\"Astronaut\"}");
+        var data=mapper.readTree("[{\"id\":7,\"name\":\"Astronaut Explorer Figure\",\"description\":\"Actual catalog description\",\"price\":12,\"email\":\"private@example.com\"}]");
+        var result=new AiResponse(null,"r",null,AiIntent.PRODUCT_SEARCH,AiExecutionStatus.SUCCESS,"Found",null,data);
+        when(commerce.tool(eq(AiIntent.PRODUCT_SEARCH),eq(args),anyString(),any(),eq(conversation),eq(request))).thenReturn(ResponseEntity.ok(result));
+        var body=mapper.valueToTree(controller(true).tool(id,new LiveVoiceController.ToolCall("names","search_products",args),"Bearer customer",request).getBody());
+        assertThat(body.path("modelResult").path("data").get(0).path("name").asText()).isEqualTo("Astronaut Explorer Figure");
+        assertThat(body.path("modelResult").toString()).doesNotContain("private@example.com");
+        var failure=new AiResponse(null,"r",null,AiIntent.PRODUCT_SEARCH,AiExecutionStatus.FAILURE,"Catalog unavailable","DOWNSTREAM_UNAVAILABLE",null);
+        when(commerce.tool(eq(AiIntent.PRODUCT_SEARCH),eq(args),anyString(),any(),eq(conversation),eq(request))).thenReturn(ResponseEntity.ok(failure));
+        body=mapper.valueToTree(controller(true).tool(id,new LiveVoiceController.ToolCall("failure","search_products",args),"Bearer customer",request).getBody());
+        assertThat(body.path("modelResult").path("errorCode").asText()).isEqualTo("DOWNSTREAM_UNAVAILABLE");
+        assertThat(body.path("modelResult").path("message").asText()).isEqualTo("Catalog unavailable");
+    }
     @Test void customerCannotRequestAdminModeOrAdminTools(){
         when(tokens.configured()).thenReturn(true);
         assertThatThrownBy(()->controller(true).create(new LiveVoiceController.Start(null,"km",VoiceSessions.Mode.ADMIN),request)).isInstanceOf(org.springframework.security.access.AccessDeniedException.class);

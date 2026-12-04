@@ -1,0 +1,30 @@
+{
+  "turns": [
+    {
+      "question": "Read the names and prices of the products currently in E-Shop. Fetch live data.",
+      "transcript": "Here are some products and their prices:\n\n*   **qwerty**: $1.00\n*   **Astronaut Explorer Figure**: $14.99 - $18.99\n*   **Battle Robot Figure**: $16.99 - $20.99\n*   **Cosmic Ranger Figure**: $18.99 - $22.99\n*   **Desert Guardian Figure**: $20.99 - $24.99\n*   **Forest Archer Figure**: $22.99 - $26.99\n*   **Galaxy Pilot Figure**: $24.99 - $28.99\n*   **Jungle Scout Figure**: $26.99 - $30.99\n*   **Knight Defender Figure**: $28.99 - $32.99\n*   **Ocean Diver Figure**: $30.99 - $34.99\n*   **Volcano Warrior Figure**: $32.99 - $36.99\n*   **SOVIA-F (SOVINA)**: $1.00",
+      "tools": [
+        {
+          "name": "list_products",
+          "status": "SUCCESS",
+          "errorCode": null
+        }
+      ],
+      "hasLiveProductName": true
+    },
+    {
+      "question": "Show my orders and payments together. Fetch current records.",
+      "transcript": "Here are your orders and payments:\n\n**Orders**\nYou have 15 orders, including:\n*   Order `anOrder_004` (Pending) for $1.00\n*   Order `anOrder_003` (Pending) for $132.96\n*   Order `ORD-e217e9df-2ffa-4e53-8cf3-f6cd2c0ec8ff` (Delivered) for $1.00\n\n**Payments**\nYou have 1 completed payment:\n*   Payment for Order 12 via BAKONG for $1.00.",
+      "tools": [
+        {
+          "name": "get_my_commerce_overview",
+          "status": "SUCCESS",
+          "errorCode": null
+        }
+      ],
+      "hasLiveProductName": false
+    }
+  ],
+  "audioChunks": 90,
+  "passed": true
+}

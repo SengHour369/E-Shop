@@ -1,0 +1,92 @@
+[
+  {
+    "tool": "ADMIN_TOOL_LIST",
+    "http": 200,
+    "status": "SUCCESS",
+    "errorCode": null,
+    "rows": 42
+  },
+  {
+    "tool": "PRODUCT_SEARCH",
+    "http": 200,
+    "status": "SUCCESS",
+    "errorCode": null,
+    "rows": 1,
+    "productNames": [
+      "Astronaut Explorer Figure"
+    ]
+  },
+  {
+    "tool": "ADMIN_SERVICE_STATUS",
+    "http": 200,
+    "status": "SUCCESS",
+    "errorCode": null,
+    "rows": 8,
+    "services": [
+      {
+        "name": "admin-service",
+        "status": "UP",
+        "detail": "All discovered instances healthy"
+      },
+      {
+        "name": "ai-service",
+        "status": "UP",
+        "detail": "All discovered instances healthy"
+      },
+      {
+        "name": "api-gateway",
+        "status": "UP",
+        "detail": "All discovered instances healthy"
+      },
+      {
+        "name": "auth-service",
+        "status": "DOWN",
+        "detail": "Health probe HTTP 500"
+      },
+      {
+        "name": "catalog-service",
+        "status": "DOWN",
+        "detail": "Health probe HTTP 500"
+      },
+      {
+        "name": "notification-service",
+        "status": "DOWN",
+        "detail": "Health probe HTTP 500"
+      },
+      {
+        "name": "order-service",
+        "status": "DOWN",
+        "detail": "Health probe HTTP 500"
+      },
+      {
+        "name": "payment-service",
+        "status": "DOWN",
+        "detail": "Health probe HTTP 500"
+      }
+    ]
+  },
+  {
+    "voiceTool": "admin_tool_list",
+    "http": 200,
+    "status": "SUCCESS",
+    "errorCode": "",
+    "rows": 42
+  },
+  {
+    "voiceTool": "search_products",
+    "http": 200,
+    "status": "SUCCESS",
+    "errorCode": "",
+    "rows": 1,
+    "productNames": [
+      "Astronaut Explorer Figure"
+    ]
+  },
+  {
+    "voiceTool": "admin_service_status",
+    "http": 200,
+    "status": "SUCCESS",
+    "errorCode": "",
+    "rows": 8
+  }
+]

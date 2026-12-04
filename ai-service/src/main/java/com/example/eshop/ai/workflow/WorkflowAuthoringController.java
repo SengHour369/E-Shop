@@ -4,7 +4,6 @@ import com.example.eshop.ai.client.AiProviderClient;
 import com.example.eshop.ai.registry.AiToolRegistry;
 import com.example.eshop.ai.enums.AiToolRisk;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.JsonNode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;

@@ -6,7 +6,7 @@ from app.services.prompt_service import build_instructions
 from app.schemas.ai_request import AiRouteRequest
 from tests.support import tool
 
-TOOLS=[tool('ADMIN_ORDER_LIST','List admin orders',status='string',date='string'),tool('ADMIN_PAYMENT_LIST','List admin payments',status='string',date='string'),tool('ADMIN_RETURN_LIST','List returns',status='string'),tool('ADMIN_USER_LIST','List accounts'),tool('INVENTORY_LOW_STOCK','Read low stock'),tool('ADMIN_ORDER_SUMMARY','Count orders'),tool('ADMIN_TOOL_LIST','List permitted operations')]
+TOOLS=[tool('ADMIN_SERVICE_STATUS','Live service health'),tool('ADMIN_ORDER_LIST','List admin orders',status='string',date='string'),tool('ADMIN_PAYMENT_LIST','List admin payments',status='string',date='string'),tool('ADMIN_RETURN_LIST','List returns',status='string'),tool('ADMIN_USER_LIST','List accounts'),tool('INVENTORY_LOW_STOCK','Read low stock'),tool('ADMIN_ORDER_SUMMARY','Count orders'),tool('ADMIN_TOOL_LIST','List permitted operations')]
 @pytest.mark.parametrize('message,intent,parameters',[
  ('Show orders','ADMIN_ORDER_LIST',{}),
  ('សូមបង្ហាញការបញ្ជាទិញថ្ងៃនេះ','ADMIN_ORDER_LIST',{'date':'TODAY'}),
@@ -17,6 +17,9 @@ TOOLS=[tool('ADMIN_ORDER_LIST','List admin orders',status='string',date='string'
  ('មើលស្តុកតិច','INVENTORY_LOW_STOCK',{}),
  ('order summary','ADMIN_ORDER_SUMMARY',{}),
  ('show available tools','ADMIN_TOOL_LIST',{}),
+ ('Show all available AI tools.','ADMIN_TOOL_LIST',{}),
+ ('Show all available services and their status.','ADMIN_SERVICE_STATUS',{}),
+ ('បង្ហាញស្ថានភាពសេវាកម្ម','ADMIN_SERVICE_STATUS',{}),
  ('show orders\nPrevious backend result references (fetch current details before answering): {}','ADMIN_ORDER_LIST',{}),
 ])
 def test_admin_read_examples(message,intent,parameters):

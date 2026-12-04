@@ -16,6 +16,9 @@ public class AiConversationService {
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private AiConversationMemory memory;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private AiSeedReferenceService seedReferences;
+
     private final ObjectMapper mapper;
     private final AiTrainingExampleService examples;
     private final URI endpoint;
@@ -85,6 +88,18 @@ public class AiConversationService {
                 if (!found.isEmpty()) {
                     payload.put("examples", found);
                 }
+            }
+
+            if (seedReferences != null) {
+                var merged = new java.util.ArrayList<Map<String,String>>();
+                if (payload.get("examples") instanceof List<?> approved)
+                    for (Object item : approved) {
+                        @SuppressWarnings("unchecked") var example=(Map<String,String>)item;
+                        merged.add(example);
+                    }
+                for (var example : seedReferences.retrieve(message, language))
+                    if (merged.size() < 3) merged.add(example);
+                if (!merged.isEmpty()) payload.put("examples", merged);
             }
 
             var body = mapper.writeValueAsString(payload);

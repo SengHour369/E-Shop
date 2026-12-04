@@ -204,8 +204,9 @@ public class AiRouterService {
             return Outcome.of(intent, tool, UNKNOWN, "OUTCOME_UNKNOWN",
                     "The service outcome is uncertain. Check execution history and promotions before submitting another request.");
         }
+        org.slf4j.LoggerFactory.getLogger(AiRouterService.class).warn("AI downstream read failed tool={} service={} httpStatus={}", intent, tool == null ? "unknown" : tool.service(), ex.status());
         AiExecutionStatus status = ex.status() == 401 || ex.status() == 403 ? DENIED : FAILURE;
-        return Outcome.of(intent, tool, status, "DOWNSTREAM_FAILURE", "The service could not complete the operation.");
+        return Outcome.of(intent, tool, status, "DOWNSTREAM_FAILURE", (tool == null ? "Service" : tool.service()) + " could not complete the operation (HTTP " + ex.status() + ").");
     }
 
     private static Outcome unexpectedOutcome(AiIntent intent, AiToolDefinition tool, boolean dispatched) {
@@ -228,6 +229,9 @@ public class AiRouterService {
         if (response.status() != SUCCESS && response.status() != NEEDS_INPUT) return;
         try {
             registry.authorize(response.intent());
+            if (response.intent() == AiIntent.READ_BATCH && response.data() != null && response.data().isArray()) {
+                for (var child : response.data()) registry.authorize(AiIntent.valueOf(child.path("toolName").asText()));
+            }
         } catch (AiFailure denied) {
             throw new org.springframework.security.access.AccessDeniedException("This operation is no longer authorized.");
         }

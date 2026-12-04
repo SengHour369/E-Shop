@@ -1,0 +1,36 @@
+PASS ESHOP_TEST_ADMIN login
+PASS catalog browse service/tool/chat equality
+PASS chat includes actual product name
+PASS database-backed SKU inventory
+PASS catalog Khmer browse service/tool/chat equality
+PASS catalog descriptions prices service/tool/chat equality
+PASS catalog metadata service/tool/chat equality
+PASS catalog pagination service/tool/chat equality
+PASS owned orders service/tool/chat equality
+PASS chat execution persisted with correlation ID
+PASS latest order service/tool/chat equality
+PASS owned payments service/tool/chat equality
+PASS owned refunds service/tool/chat equality
+PASS admin promotions service/tool/chat equality
+PASS admin refunds service/tool/chat equality
+PASS Nike stock empty search service/tool/chat equality
+PASS Khmer iPhone stock service/tool/chat equality
+PASS owned returns service/tool/chat equality
+PASS owned notifications service/tool/chat equality
+PASS owned identity service/tool/chat equality
+PASS admin users service/tool/chat equality
+PASS admin orders service/tool/chat equality
+PASS admin payments service/tool/chat equality
+PASS admin returns service/tool/chat equality
+PASS admin low stock service/tool/chat equality
+PASS health service/tool/chat equality
+PASS chat ADMIN_AUDIT_LOG
+PASS chat ADMIN_TOOL_LIST
+PASS chat MY_COMMERCE_OVERVIEW
+PASS chat READ_BATCH
+PASS reject invalid or write batch PRODUCT_LIST
+PASS reject invalid or write batch PRODUCT_LIST
+PASS reject invalid or write batch READ_BATCH
+PASS guest catalog respects storefront access
+PASS anonymous admin tool denied
+Report: .local/test-reports/ai-live-data-integration.json Passed: 35 Failed: 0

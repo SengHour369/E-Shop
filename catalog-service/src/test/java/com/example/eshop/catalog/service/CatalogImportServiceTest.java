@@ -135,6 +135,19 @@ class CatalogImportServiceTest {
         productPermission();var row=productRow();receipt(row);when(subcategories.findById(1L)).thenReturn(Optional.of(new SubCategory()));when(productService.createProduct(any(),anyList(),anyList())).thenReturn(ResponseErrorTemplate.success("Created",Map.of("id",44)));
         assertThat(service.execute(key,"proof",row,List.of(approvedPhoto())).resourceId()).isEqualTo("44");assertThat(service.execute(key,"proof",row,List.of()).resourceId()).isEqualTo("44");verify(productService,times(1)).createProduct(argThat(r->r.getSubCategoryId()==1&&r.getIsActive()),argThat(files->files.size()==1&&files.get(0).getContentType().equals("image/png")),anyList());
     }
+    @Test void independentBrandSelectionDoesNotWriteUntilApprovedExecution()throws Exception {
+        productPermission();var values=new HashMap<>(productRow().values());values.remove("subCategoryId");values.put("categoryId","10");values.put("brandLogoId","56");var row=new ImportContracts.Row(ImportTool.PRODUCT_BULK_CREATE,values);
+        var category=new Category();category.setId(10L);category.setStatus(true);category.setDeleted(false);
+        var brand=new BrandLogo();brand.setId(56L);brand.setName("Nike");brand.setUrl("https://example.com/nike.png");
+        when(em.find(Category.class,10L)).thenReturn(category);when(em.find(BrandLogo.class,56L)).thenReturn(brand);
+        when(subcategories.findByCategoryId(10L)).thenReturn(List.of());
+        service.validate(row);verify(subcategories,never()).saveAndFlush(any());
+        receipt(row);when(subcategories.saveAndFlush(any())).thenAnswer(call->{SubCategory sub=call.getArgument(0);sub.setId(99L);return sub;});
+        when(productService.createProduct(any(),anyList(),anyList())).thenReturn(ResponseErrorTemplate.success("Created",Map.of("id",44)));
+        assertThat(service.execute(key,"proof",row,List.of(approvedPhoto())).resourceId()).isEqualTo("44");
+        verify(subcategories).saveAndFlush(argThat(sub->sub.getName().equals("Nike")&&sub.getCategory().getId()==10L&&sub.getImage().getUrl().equals(brand.getUrl())));
+        verify(productService).createProduct(argThat(request->request.getSubCategoryId()==99L),anyList(),anyList());
+    }
     @Test void missingOrChangedImageNeverCreatesProduct()throws Exception{
         productPermission();var row=productRow();receipt(row);when(subcategories.findById(1L)).thenReturn(Optional.of(new SubCategory()));assertThatThrownBy(()->service.execute(key,"proof",row,List.of())).hasMessageContaining("attachments required");assertThatThrownBy(()->service.execute(key,"proof",row,List.of(new com.example.eshop.common.imports.ImportImageFile("bad.png",new byte[]{1,2,3})))).hasMessageContaining("differs from approved");verifyNoInteractions(productService);
     }

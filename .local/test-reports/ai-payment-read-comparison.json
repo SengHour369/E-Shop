@@ -1,0 +1,121 @@
+{
+  "checks": [
+    {
+      "check": "payment verification fields match service/tool/chat",
+      "passed": true,
+      "records": 1
+    },
+    {
+      "check": "owned payment tool rejects another account payment",
+      "passed": true,
+      "http": 502
+    },
+    {
+      "check": "owned order tool rejects another account order",
+      "passed": true,
+      "http": 502
+    },
+    {
+      "check": "existing authorized QR/status service/tool/chat equality",
+      "passed": true,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "PAYMENT_GET_STATUS"
+    },
+    {
+      "check": "live health after Eureka configuration fix",
+      "passed": true,
+      "http": 200
+    }
+  ],
+  "requestor": "ADMIN",
+  "providerVerification": [
+    {
+      "paymentId": 2,
+      "historyStatus": "COMPLETED",
+      "verified": true
+    }
+  ],
+  "health": [
+    {
+      "name": "admin-service",
+      "description": "Administration and monitoring",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.212962078Z"
+    },
+    {
+      "name": "ai-inference",
+      "description": "AI intent routing provider adapter",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.086412477Z"
+    },
+    {
+      "name": "ai-service",
+      "description": "AI orchestration, tools and execution history",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.166820170Z"
+    },
+    {
+      "name": "api-gateway",
+      "description": "API routing",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.086412497Z"
+    },
+    {
+      "name": "auth-service",
+      "description": "Identity, customers and permissions",
+      "status": "UNKNOWN",
+      "detail": "Health probe failed: HttpTimeoutException",
+      "checkedAt": "2026-10-25T14:49:15.011768362Z"
+    },
+    {
+      "name": "catalog-service",
+      "description": "Products, categories, brands, SKUs and inventory",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.086415522Z"
+    },
+    {
+      "name": "discovery-server",
+      "description": "Eureka service discovery",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.086421964Z"
+    },
+    {
+      "name": "notification-service",
+      "description": "Notifications",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.086424760Z"
+    },
+    {
+      "name": "order-service",
+      "description": "Orders, returns and refunds",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.104335874Z"
+    },
+    {
+      "name": "payment-service",
+      "description": "Payments and transactions",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.172183202Z"
+    }
+  ],
+  "voiceUsage": {
+    "remainingToday": 0,
+    "timezone": "Asia/Phnom_Penh",
+    "dailyLimit": 5,
+    "retryAfterSeconds": 0,
+    "maxDurationSeconds": 300,
+    "usedToday": 5,
+    "reservedToday": 0
+  },
+  "passed": true
+}

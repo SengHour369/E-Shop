@@ -94,6 +94,8 @@ ai:
   inference-timeout-seconds: ${AI_INFERENCE_TIMEOUT_SECONDS:25}
 
   training:
+    seed-reference:
+      enabled: ${AI_TRAINING_SEED_REFERENCE_ENABLED:true}
     seed:
       enabled: ${AI_TRAINING_SEED_ENABLED:false}
       target: ${AI_TRAINING_SEED_TARGET:100000}

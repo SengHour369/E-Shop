@@ -1,6 +1,13 @@
 package com.example.eshop.ai.enums;
 
 public enum AiIntent {
+    MY_REFUNDS, ADMIN_REFUNDS,
+    READ_BATCH,
+    PRODUCT_LIST,
+    CATALOG_METADATA,
+    MY_PROFILE,
+    MY_PAYMENTS,
+    MY_COMMERCE_OVERVIEW,
     PRODUCT_GET,
     KNOWLEDGE_SEARCH,
     PRODUCT_SEARCH,

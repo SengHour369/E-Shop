@@ -55,6 +55,13 @@ public class AiChatStateService {
                 com.example.eshop.ai.enums.AiIntent.ADMIN_RETURN_LIST,com.example.eshop.ai.enums.AiIntent.ADMIN_USER_LIST,
                 com.example.eshop.ai.enums.AiIntent.INVENTORY_LOW_STOCK,com.example.eshop.ai.enums.AiIntent.ADMIN_ORDER_SUMMARY,
                 com.example.eshop.ai.enums.AiIntent.ADMIN_REVENUE_SUMMARY).contains(response.intent()))context.put("lastReadTool",response.intent().name());
+        if (response.intent() == com.example.eshop.ai.enums.AiIntent.PRODUCT_LIST) {
+            context.put("lastReadTool", "PRODUCT_LIST");
+            context.set("lastProductPage", data.path("page"));
+            var ids = context.putArray("productIdsInDisplayOrder");
+            (data.has("content") ? data.path("content") : data.path("items")).forEach(product -> { if(product.path("id").isIntegralNumber()) ids.add(product.path("id").asLong()); });
+            context.set("searchProductIds",ids.deepCopy());
+        }
         if (response.intent() == com.example.eshop.ai.enums.AiIntent.PRODUCT_SEARCH && data.isArray()) {
             var ids = context.putArray("productIdsInDisplayOrder");
             data.forEach(product -> {

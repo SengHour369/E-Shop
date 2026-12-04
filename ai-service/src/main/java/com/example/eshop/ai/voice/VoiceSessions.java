@@ -20,6 +20,8 @@ public class VoiceSessions {
 
     static final DefaultRedisScript<Long> RESERVE = new DefaultRedisScript<>("""
             if redis.call('EXISTS', KEYS[1]) == 1 then return -1 end
+            -- With one concurrent call, no live lease means no unexpired reservation.
+            redis.call('DEL', KEYS[3])
             local used=tonumber(redis.call('GET', KEYS[2]) or '0')
             local reserved=tonumber(redis.call('GET', KEYS[3]) or '0')
             if used+reserved>=tonumber(ARGV[2]) then return -2 end
@@ -140,13 +142,18 @@ public class VoiceSessions {
         }
     }
 
+    static final DefaultRedisScript<List> USAGE = new DefaultRedisScript<>("""
+            if redis.call('EXISTS',KEYS[1]) == 0 then redis.call('DEL',KEYS[3]) end
+            return {tonumber(redis.call('GET',KEYS[2]) or '0'),tonumber(redis.call('GET',KEYS[3]) or '0'),math.max(0,redis.call('TTL',KEYS[1]))}
+            """,List.class);
+
     public Map<String, Object> usage() {
         try {
             String prefix = root() + day(Instant.now());
-            String value = redis.opsForValue().get(prefix + ":used");
-            String pending = redis.opsForValue().get(prefix + ":reserved");
-            int used = value == null ? 0 : Integer.parseInt(value);
-            int reserved = pending == null ? 0 : Integer.parseInt(pending);
+            var counts = redis.execute(USAGE,List.of(root()+"active",prefix+":used",prefix+":reserved"));
+            if (counts == null || counts.size() != 3) throw unavailable();
+            int used = Integer.parseInt(counts.get(0).toString());
+            int reserved = Integer.parseInt(counts.get(1).toString());
             return Map.of(
                     "dailyLimit", properties.maxCallsPerDay(),
                     "usedToday", used,
@@ -157,7 +164,7 @@ public class VoiceSessions {
                     ),
                     "maxDurationSeconds", properties.maxCallDurationSeconds(),
                     "timezone", ZONE.getId(),
-                    "retryAfterSeconds", retryAfterSeconds()
+                    "retryAfterSeconds", Long.parseLong(counts.get(2).toString())
             );
         } catch (Exception e) {
             throw unavailable();

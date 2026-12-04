@@ -1,0 +1,9 @@
+{
+  "url": "http://localhost:4200/shop",
+  "question": "តើមានផលិតផលអ្វីខ្លះ?",
+  "observedAnswerHeading": "នេះជាផលិតផលដែលមានក្នុង E-Shop៖",
+  "observedPagination": "សរុប៖ 12 · ទំព័រ 1/1",
+  "observedExistingProductCards": 6,
+  "verification": "Browser accessibility tree and visual inspection; unchanged Angular layout",
+  "screenshotRetained": false
+}

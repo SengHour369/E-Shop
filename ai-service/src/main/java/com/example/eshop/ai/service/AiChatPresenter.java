@@ -40,6 +40,27 @@ public class AiChatPresenter {
                 default -> khmer ? "នេះជាលទ្ធផលពីប្រព័ន្ធ E-Shop។" : "Here is the result from E-Shop.";
             };
         }
+        if (result.status() == AiExecutionStatus.SUCCESS && result.data() != null && result.data().isArray()
+                && (result.intent() == AiIntent.ADMIN_SERVICE_STATUS || result.intent() == AiIntent.ADMIN_TOOL_LIST)) {
+            var lines = new java.util.ArrayList<String>();
+            lines.add(khmer ? "នេះជាទិន្នន័យដែលអ្នកមានសិទ្ធិមើល៖" : "Here are the records you are authorized to view:");
+            for (var row : result.data()) {
+                if (result.intent() == AiIntent.ADMIN_SERVICE_STATUS) {
+                    lines.add(row.path("name").asText() + ": " + row.path("status").asText()
+                            + " — " + row.path("description").asText() + " (" + row.path("detail").asText() + ")");
+                } else {
+                    lines.add(row.path("toolName").asText() + " — " + row.path("description").asText()
+                            + " [" + row.path("requiredPermission").asText() + "]");
+                }
+            }
+            message = String.join("\n", lines);
+        }
+        if (result.status() == AiExecutionStatus.SUCCESS && result.data() != null
+                && result.intent() != AiIntent.KNOWLEDGE_SEARCH && result.intent() != AiIntent.ADMIN_TOOL_LIST
+                && result.intent() != AiIntent.ADMIN_SERVICE_STATUS && result.intent() != AiIntent.ADMIN_IMPORT_DRAFT
+                && !(result.intent() == AiIntent.PRODUCT_SEARCH && result.data().isArray() && result.data().isEmpty())) {
+            message = AiLiveDataText.summarize(result.data(), khmer);
+        }
         if (result.status() == AiExecutionStatus.FAILURE && result.intent() == com.example.eshop.ai.enums.AiIntent.PRODUCT_SEARCH) {
             message = khmer ? "មិនអាចស្វែងរកផលិតផលបាននៅពេលនេះ។ សូមព្យាយាមម្តងទៀត។"
                     : "Product search is temporarily unavailable. Please try again.";
@@ -73,7 +94,7 @@ public class AiChatPresenter {
         }
         return switch (result.intent()) {
             case ADMIN_IMPORT_DRAFT -> "ImportDraftCard";
-            case PRODUCT_SEARCH -> "ProductList";
+            case PRODUCT_SEARCH, PRODUCT_LIST -> "ProductList";
             case PRODUCT_GET, SKU_GET, PRODUCT_DETAIL, PRODUCT_VARIANTS, PRODUCT_STOCK_CHECK -> "ProductCard";
             case CART_GET, CART_ADD, CART_UPDATE, CART_REMOVE, CHECKOUT_PREVIEW -> "CartCard";
             case ORDER_CREATE -> "OrderCard";

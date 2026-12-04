@@ -136,10 +136,21 @@ public class AiToolExecutor {
             String key
     ) {
         return switch (tool.toolName()) {
+            case MY_REFUNDS -> orders.refunds(bearer);
+            case ADMIN_REFUNDS -> orders.adminRefunds(bearer);
+            case READ_BATCH -> readBatch(parameters, bearer);
+            case PRODUCT_LIST -> catalog.browse(bearer, parameters.path("query").asText(null),
+                    parameters.path("page").asInt(1), parameters.path("size").asInt(20));
+            case CATALOG_METADATA -> catalog.metadata(bearer);
+            case MY_PROFILE -> auth.profile(bearer);
+            case MY_PAYMENTS -> payments.history(bearer);
+            case MY_COMMERCE_OVERVIEW -> commerceOverview(bearer);
+
             case ADMIN_TOOL_LIST -> mapper.valueToTree(
                     registry.available().stream().map(available ->
                             java.util.Map.of(
                                     "toolName", available.toolName().name(),
+                                    "enabled", available.enabled(),
                                     "description", available.description(),
                                     "service", available.service(),
                                     "method", available.method(),
@@ -302,6 +313,64 @@ public class AiToolExecutor {
                     "Operation unavailable."
             );
         };
+    }
+
+    private JsonNode validatedRead(JsonNode data) {
+        if (data == null || data.isNull() || data.has("success") && !data.path("success").asBoolean()
+                || data.path("status").isInt() && data.path("status").asInt() >= 400
+                || data.hasNonNull("code") && !java.util.Set.of("200","201").contains(data.path("code").asText())) {
+            throw new AiFailure("DOWNSTREAM_REJECTED",com.example.eshop.ai.enums.AiExecutionStatus.FAILURE,"Source returned no usable live data.");
+        }
+        return data;
+    }
+
+    private JsonNode readBatch(JsonNode parameters, String bearer) {
+        JsonNode requests;
+        try { requests = mapper.readTree(parameters.path("requestsJson").asText()); }
+        catch (Exception invalid) { throw new AiFailure("INVALID_PARAMETERS", com.example.eshop.ai.enums.AiExecutionStatus.DENIED, "Invalid read plan."); }
+        if (!requests.isArray() || requests.isEmpty() || requests.size() > 4) throw new AiFailure("INVALID_PARAMETERS", com.example.eshop.ai.enums.AiExecutionStatus.DENIED, "Read plan must contain one to four tools.");
+        var definitions = new java.util.ArrayList<AiToolDefinition>();
+        for (var request : requests) {
+            com.example.eshop.ai.enums.AiIntent intent;
+            try { intent = com.example.eshop.ai.enums.AiIntent.valueOf(request.path("tool").asText()); }
+            catch (Exception invalid) { throw new AiFailure("INVALID_PARAMETERS", com.example.eshop.ai.enums.AiExecutionStatus.DENIED, "Unknown read tool."); }
+            var child = registry.authorize(intent);
+            if (intent == com.example.eshop.ai.enums.AiIntent.READ_BATCH || child.risk() != com.example.eshop.ai.enums.AiToolRisk.READ_ONLY) throw new AiFailure("PERMISSION_DENIED", com.example.eshop.ai.enums.AiExecutionStatus.DENIED, "Only non-nested reads are allowed.");
+            registry.validate(child,request.path("parameters"));
+            definitions.add(child);
+        }
+        var rows = mapper.createArrayNode();
+        for (int i=0; i<definitions.size(); i++) {
+            var child = definitions.get(i); var row = rows.addObject().put("toolName",child.toolName().name());
+            try { row.set("data",validatedRead(execute(child,requests.get(i).path("parameters"),bearer))); row.put("status","SUCCESS"); }
+            catch (AiFailure failure) { row.put("status","FAILURE"); row.put("errorCode",failure.code()); }
+            catch (feign.FeignException failure) { row.put("status","FAILURE"); row.put("httpStatus",failure.status()); row.put("errorCode","SOURCE_UNAVAILABLE"); }
+            org.slf4j.LoggerFactory.getLogger(AiToolExecutor.class).info("AI read batch tool={} service={} status={}",child.toolName(),child.service(),row.path("status").asText());
+        }
+        return rows;
+    }
+
+    private JsonNode commerceOverview(String bearer) {
+        var combined = mapper.createObjectNode();
+        java.util.Map<String, java.util.function.Supplier<JsonNode>> reads = new java.util.LinkedHashMap<>();
+        reads.put("orders", () -> orders.mine(bearer));
+        reads.put("payments", () -> payments.history(bearer));
+        reads.put("returns", () -> orders.returns(bearer));
+        reads.put("refunds", () -> orders.refunds(bearer));
+        reads.put("notifications", () -> notifications.mine(bearer));
+        reads.forEach((name, read) -> {
+            var section = combined.putObject(name);
+            try {
+                var data = validatedRead(read.get());
+                section.put("status", "SUCCESS"); section.set("data", data);
+            } catch (AiFailure failure) {
+                section.put("status", "FAILURE"); section.put("errorCode",failure.code());
+            } catch (feign.FeignException failure) {
+                section.put("status", "FAILURE"); section.put("httpStatus", failure.status());
+                section.put("errorCode", "SOURCE_UNAVAILABLE");
+            }
+        });
+        return combined;
     }
 
     private JsonNode adminData(JsonNode response) {

@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RequestHeader;
 
 @FeignClient(name = "auth-service")
 public interface AuthToolClient {
+    @GetMapping("/internal/ai/profile")
+    JsonNode profile(@RequestHeader("Authorization") String bearer);
     @GetMapping("/api/v1/addresses/user/{id}")
     JsonNode addresses(@RequestHeader("Authorization") String bearer, @org.springframework.web.bind.annotation.PathVariable("id") long id);
 

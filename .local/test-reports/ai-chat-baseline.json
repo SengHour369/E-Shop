@@ -1,0 +1,1205 @@
+[
+  {
+    "question": "Show all available products.",
+    "http": 200,
+    "intent": "PRODUCT_SEARCH",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "No matching products found. Try another name or change the price range.",
+    "data": [],
+    "seconds": 0.38
+  },
+  {
+    "question": "តើមានផលិតផលអ្វីខ្លះ?",
+    "http": 200,
+    "intent": "UNKNOWN",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "សុំទោសផង លោកអ្នក ខ្ញុំមិនមានទិន្នន័យផលិតផលនៅក្នុងដៃដើម្បីបង្ហាញជូននៅពេលនេះទេ។ តើអ្នកចង់ឱ្យខ្ញុំជួយស្វែងរកតាមឈ្មោះ ឬលេខ SKU ផលិតផលជាក់លាក់ណាមួយដែរទេ?",
+    "data": null,
+    "seconds": 3.86
+  },
+  {
+    "question": "Which Nike shoes are currently in stock?",
+    "http": 200,
+    "intent": "PRODUCT_SEARCH",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "No matching products found. Try another name or change the price range.",
+    "data": [],
+    "seconds": 2.34
+  },
+  {
+    "question": "Show product names, descriptions, and prices.",
+    "http": 200,
+    "intent": "UNKNOWN",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "ដើម្បីបង្ហាញឈ្មោះផលិតផល ការពិពណ៌នា និងតម្លៃ សូមបញ្ជាក់ថាតើអ្នកចង់មើលផលិតផលទាំងអស់ ឬត្រឹមតែប្រភេទណាមួយ (Category) ជាក់លាក់ទេ? (សូមបញ្ជាក់ឈ្មោះប្រភេទ ឬប្រាប់ខ្ញុំបើចង់ឱ្យទាញយកទិន្នន័យពីប្រព័ន្ធគ្រប់គ្រងហាង)។",
+    "data": null,
+    "seconds": 3.58
+  },
+  {
+    "question": "Show categories",
+    "http": 200,
+    "intent": "PRODUCT_SEARCH",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "No matching products found. Try another name or change the price range.",
+    "data": [],
+    "seconds": 0.2
+  },
+  {
+    "question": "Show brands",
+    "http": 200,
+    "intent": "PRODUCT_SEARCH",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "No matching products found. Try another name or change the price range.",
+    "data": [],
+    "seconds": 0.22
+  },
+  {
+    "question": "What is the status of my latest order?",
+    "http": 200,
+    "intent": "MY_ORDER_STATUS",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "Here is your current order information.",
+    "data": {
+      "id": 16,
+      "orderNumber": "anOrder_004",
+      "status": "PENDING",
+      "totalAmount": 1.0,
+      "orderDate": "2026-10-25T05:11:02.640047"
+    },
+    "seconds": 0.23
+  },
+  {
+    "question": "Has my payment been verified?",
+    "http": 200,
+    "intent": "UNKNOWN",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "ដើម្បីពិនិត្យមើលថាតើការទូទាត់របស់អ្នកត្រូវបានផ្ទៀងផ្ទាត់ហើយឬยัง សូមបញ្ជាក់លេខបញ្ជាទិញ (Order ID) ឬឈ្មោះអតិថិជនមកខ្ញុំបន្តិច ដើម្បីខ្ញុំអាចឆែកមើលស្ថានភាពបច្ចុប្បន្ននៅក្នុងប្រព័ន្ធជូនបាន។",
+    "data": null,
+    "seconds": 2.73
+  },
+  {
+    "question": "Show my return requests.",
+    "http": 200,
+    "intent": "MY_RETURNS",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "Here is the result from E-Shop.",
+    "data": [],
+    "seconds": 2.13
+  },
+  {
+    "question": "Show my notifications",
+    "http": 200,
+    "intent": "MY_NOTIFICATIONS",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "Here is the result from E-Shop.",
+    "data": {
+      "content": [
+        {
+          "id": 28,
+          "type": "ORDER_CREATED",
+          "title": "Order received",
+          "message": "Your order was received. Complete payment using the order's current payment instructions.",
+          "resourceType": "ORDER",
+          "resourceId": "16",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-25T05:11:04.472472Z",
+          "createdAt": "2026-10-25T05:11:04.472471Z",
+          "requestId": "9d5321c9-14e7-4ae5-99dd-30a5f414ac21"
+        },
+        {
+          "id": 26,
+          "type": "IMPORT_COMPLETED",
+          "title": "Excel import completed",
+          "message": "View the Excel import for its current review status and confirmed row results.",
+          "resourceType": "AI_IMPORT",
+          "resourceId": "5b7d4376-c2e3-444c-9762-f79e4bfbe7af",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-25T05:08:23.149112Z",
+          "createdAt": "2026-10-25T05:08:23.149111Z",
+          "requestId": "39ddb3b0-bb4c-4707-91c2-3fdb3b824dd9"
+        },
+        {
+          "id": 24,
+          "type": "IMPORT_PROCESSING",
+          "title": "Excel import processing",
+          "message": "View the Excel import for its current review status and confirmed row results.",
+          "resourceType": "AI_IMPORT",
+          "resourceId": "5b7d4376-c2e3-444c-9762-f79e4bfbe7af",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-25T05:08:19.131527Z",
+          "createdAt": "2026-10-25T05:08:19.131527Z",
+          "requestId": "39ddb3b0-bb4c-4707-91c2-3fdb3b824dd9"
+        },
+        {
+          "id": 22,
+          "type": "IMPORT_APPROVED",
+          "title": "Excel import approved",
+          "message": "View the Excel import for its current review status and confirmed row results.",
+          "resourceType": "AI_IMPORT",
+          "resourceId": "5b7d4376-c2e3-444c-9762-f79e4bfbe7af",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-25T05:08:15.115047Z",
+          "createdAt": "2026-10-25T05:08:15.115046Z",
+          "requestId": "66e402c3-c55a-4183-8e14-91811e86a9ed"
+        },
+        {
+          "id": 20,
+          "type": "IMPORT_SUBMITTED",
+          "title": "Excel import awaiting review",
+          "message": "View the Excel import for its current review status and confirmed row results.",
+          "resourceType": "AI_IMPORT",
+          "resourceId": "5b7d4376-c2e3-444c-9762-f79e4bfbe7af",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-25T04:31:44.622573Z",
+          "createdAt": "2026-10-25T04:31:44.622569Z",
+          "requestId": "49729621-a608-499a-b45d-13a196062916"
+        },
+        {
+          "id": 19,
+          "type": "ORDER_CREATED",
+          "title": "Order received",
+          "message": "Your order was received. Complete payment using the order's current payment instructions.",
+          "resourceType": "ORDER",
+          "resourceId": "15",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-24T17:56:05.639521Z",
+          "createdAt": "2026-10-24T17:56:05.639521Z",
+          "requestId": "41a73417-eeda-4bcb-9872-b23256818f88"
+        },
+        {
+          "id": 18,
+          "type": "ORDER_CANCELLED",
+          "title": "Order cancelled",
+          "message": "The order was cancelled. Review the order for details.",
+          "resourceType": "ORDER",
+          "resourceId": "14",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-24T17:54:59.636373Z",
+          "createdAt": "2026-10-24T17:54:59.636372Z",
+          "requestId": "req_ed39c8f2-8493-40dc-bcc3-a28fbc9161d4"
+        },
+        {
+          "id": 17,
+          "type": "PAYMENT_FAILED",
+          "title": "Payment not completed",
+          "message": "Payment was not confirmed before the QR expired. View the order before trying again.",
+          "resourceType": "ORDER",
+          "resourceId": "14",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-24T17:54:59.558687Z",
+          "createdAt": "2026-10-24T17:54:59.558686Z",
+          "requestId": "req_ed39c8f2-8493-40dc-bcc3-a28fbc9161d4"
+        },
+        {
+          "id": 16,
+          "type": "ORDER_CREATED",
+          "title": "Order received",
+          "message": "Your order was received. Complete payment using the order's current payment instructions.",
+          "resourceType": "ORDER",
+          "resourceId": "14",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-24T17:38:35.742066Z",
+          "createdAt": "2026-10-24T17:38:35.742066Z",
+          "requestId": "35b916a7-4227-4177-9b10-68f429720ab0"
+        },
+        {
+          "id": 15,
+          "type": "ORDER_CANCELLED",
+          "title": "Order cancelled",
+          "message": "The order was cancelled. Review the order for details.",
+          "resourceType": "ORDER",
+          "resourceId": "13",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-24T17:05:44.841910Z",
+          "createdAt": "2026-10-24T17:05:44.841909Z",
+          "requestId": "req_faaf4d77-2ce2-44ae-b341-0c1e0243d49e"
+        },
+        {
+          "id": 14,
+          "type": "PAYMENT_FAILED",
+          "title": "Payment not completed",
+          "message": "Payment was not confirmed before the QR expired. View the order before trying again.",
+          "resourceType": "ORDER",
+          "resourceId": "13",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-24T17:05:44.815090Z",
+          "createdAt": "2026-10-24T17:05:44.815090Z",
+          "requestId": "req_faaf4d77-2ce2-44ae-b341-0c1e0243d49e"
+        },
+        {
+          "id": 13,
+          "type": "ORDER_CREATED",
+          "title": "Order received",
+          "message": "Your order was received. Complete payment using the order's current payment instructions.",
+          "resourceType": "ORDER",
+          "resourceId": "13",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-24T16:49:17.496616Z",
+          "createdAt": "2026-10-24T16:49:17.496612Z",
+          "requestId": "87ba3844-a97a-4c64-9711-831f6d69ad0d"
+        },
+        {
+          "id": 12,
+          "type": "ORDER_UPDATED",
+          "title": "Order updated",
+          "message": "The order status changed. View the order for details.",
+          "resourceType": "ORDER",
+          "resourceId": "12",
+          "channel": "IN_APP",
+          "status": "READ",
+          "read": true,
+          "readAt": "2026-10-24T13:48:23.708080Z",
+          "sentAt": "2026-10-22T15:15:36.300265Z",
+          "createdAt": "2026-10-22T15:15:36.300264Z",
+          "requestId": "6c2cf781-93c3-42b2-8fcb-147e503cbd1e"
+        },
+        {
+          "id": 11,
+          "type": "ORDER_UPDATED",
+          "title": "Order updated",
+          "message": "The order status changed. View the order for details.",
+          "resourceType": "ORDER",
+          "resourceId": "12",
+          "channel": "IN_APP",
+          "status": "READ",
+          "read": true,
+          "readAt": "2026-10-24T14:15:25.464773Z",
+          "sentAt": "2026-10-22T14:56:33.330549Z",
+          "createdAt": "2026-10-22T14:56:33.330548Z",
+          "requestId": "6ecf66aa-c5cf-4e65-b719-db8a63a70dbf"
+        },
+        {
+          "id": 10,
+          "type": "PAYMENT_SUCCESS",
+          "title": "Payment verified",
+          "message": "Your payment was verified with the provider. View the order for its current status.",
+          "resourceType": "ORDER",
+          "resourceId": "12",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-22T13:53:42.137495Z",
+          "createdAt": "2026-10-22T13:53:42.137495Z",
+          "requestId": "1259a73c-5b62-4d9d-845a-f03b3ff676ad"
+        },
+        {
+          "id": 9,
+          "type": "ORDER_CREATED",
+          "title": "Order received",
+          "message": "Your order was received. Complete payment using the order's current payment instructions.",
+          "resourceType": "ORDER",
+          "resourceId": "12",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-22T13:53:14.416733Z",
+          "createdAt": "2026-10-22T13:53:14.416730Z",
+          "requestId": "e9efe045-8ddd-46f2-bb85-ec7e17fbb458"
+        },
+        {
+          "id": 8,
+          "type": "ORDER_CANCELLED",
+          "title": "Order cancelled",
+          "message": "The order was cancelled. Review the order for details.",
+          "resourceType": "ORDER",
+          "resourceId": "11",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-21T14:11:29.425103Z",
+          "createdAt": "2026-10-21T14:11:29.425100Z",
+          "requestId": "req_c51aef29-8ae8-4c01-af8d-4f7143b4c313"
+        },
+        {
+          "id": 7,
+          "type": "PAYMENT_FAILED",
+          "title": "Payment not completed",
+          "message": "Payment was not confirmed before the QR expired. View the order before trying again.",
+          "resourceType": "ORDER",
+          "resourceId": "11",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-21T14:11:29.403430Z",
+          "createdAt": "2026-10-21T14:11:29.403427Z",
+          "requestId": "req_c51aef29-8ae8-4c01-af8d-4f7143b4c313"
+        },
+        {
+          "id": 6,
+          "type": "ORDER_CREATED",
+          "title": "Order received",
+          "message": "Your order was received. Complete payment using the order's current payment instructions.",
+          "resourceType": "ORDER",
+          "resourceId": "11",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-21T13:54:09.867987Z",
+          "createdAt": "2026-10-21T13:54:09.867980Z",
+          "requestId": "58669d68-3902-44d5-96a3-dba97d17aa4e"
+        },
+        {
+          "id": 3,
+          "type": "ORDER_CANCELLED",
+          "title": "Order cancelled",
+          "message": "The order was cancelled. Review the order for details.",
+          "resourceType": "ORDER",
+          "resourceId": "2",
+          "channel": "IN_APP",
+          "status": "SENT",
+          "read": false,
+          "readAt": null,
+          "sentAt": "2026-10-18T05:42:02.777332Z",
+          "createdAt": "2026-10-18T05:42:02.777331Z",
+          "requestId": "req_defd1d4c-5f8b-4051-af18-914aa672cfdf"
+        }
+      ],
+      "pageable": {
+        "pageNumber": 0,
+        "pageSize": 20,
+        "sort": [
+          {
+            "direction": "DESC",
+            "property": "createdAt",
+            "ignoreCase": false,
+            "nullHandling": "NATIVE",
+            "ascending": false,
+            "descending": true
+          },
+          {
+            "direction": "DESC",
+            "property": "id",
+            "ignoreCase": false,
+            "nullHandling": "NATIVE",
+            "ascending": false,
+            "descending": true
+          }
+        ],
+        "offset": 0,
+        "paged": true,
+        "unpaged": false
+      },
+      "totalPages": 2,
+      "totalElements": 22,
+      "last": false,
+      "numberOfElements": 20,
+      "first": true,
+      "size": 20,
+      "number": 0,
+      "sort": [
+        {
+          "direction": "DESC",
+          "property": "createdAt",
+          "ignoreCase": false,
+          "nullHandling": "NATIVE",
+          "ascending": false,
+          "descending": true
+        },
+        {
+          "direction": "DESC",
+          "property": "id",
+          "ignoreCase": false,
+          "nullHandling": "NATIVE",
+          "ascending": false,
+          "descending": true
+        }
+      ],
+      "empty": false
+    },
+    "seconds": 0.51
+  },
+  {
+    "question": "Show users",
+    "http": 200,
+    "intent": "PRODUCT_SEARCH",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "No matching products found. Try another name or change the price range.",
+    "data": [],
+    "seconds": 0.18
+  },
+  {
+    "question": "List all registered AI tools.",
+    "http": 200,
+    "intent": "ADMIN_TOOL_LIST",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "Here are the records you are authorized to view:\nPRODUCT_GET — Get an active product [PUBLIC]\nKNOWLEDGE_SEARCH — Retrieve approved policy, FAQ or help text. Never use for live price, stock, order or payment status. [PUBLIC]\nPRODUCT_SEARCH — Search active products by name, brand or category words with optional USD price and stock filters; at most 20 results [PUBLIC]\nSKU_GET — Get an active product SKU [PUBLIC]\nINVENTORY_GET — Get inventory for SKU [INVENTORY_VIEW]\nINVENTORY_LOW_STOCK — Find low stock; default threshold 10, first 20 rows [INVENTORY_VIEW]\nORDER_GET — Get your own order by order number [AUTHENTICATED]\nMY_ORDERS — List my latest 20 orders [AUTHENTICATED]\nMY_ORDER_STATUS — Get my latest order status [AUTHENTICATED]\nMY_PAYMENT_STATUS — Get my payment status by payment ID [AUTHENTICATED]\nMY_RETURNS — List my latest 20 returns [AUTHENTICATED]\nMY_NOTIFICATIONS — List my latest 20 notifications [AUTHENTICATED]\nADMIN_TOOL_LIST — List every enabled operation this admin is currently permitted to use, with service, fixed endpoint, arguments and confirmation requirement. Does not grant access to unregistered endpoints or SQL. [ADMINISTRATOR]\nADMIN_SERVICE_STATUS — Read live discovered microservice names, descriptions and health status; no system changes [ADMINISTRATOR]\nADMIN_STOREFRONT_ACCESS — Read actual storefront guest browsing, review, cart, checkout, payment and tracking feature flags [STOREFRONT_ACCESS_VIEW]\nADMIN_PROMOTION_LIST — List actual promotions by optional DRAFT/SCHEDULED/ACTIVE/EXPIRED/DISABLED status; first 20 records [PROMOTION_VIEW]\nADMIN_PROMOTION_SKUS — Get real SKU IDs assigned to a promotion; intersect with search_products SKU IDs to find expired promotions for a brand [PROMOTION_VIEW]\nADMIN_ORDER_LIST — List latest 20 orders by optional exact status and date (YYYY-MM-DD or TODAY) [ORDER_VIEW_ALL]\nADMIN_PAYMENT_LIST — List latest 20 payments by optional exact status and date (YYYY-MM-DD or TODAY) [PAYMENT_VIEW_ALL]\nADMIN_ORDER_SUMMARY — Count all orders by status [REPORT_VIEW]\nADMIN_REVENUE_SUMMARY — Sum completed payments by currency for an explicit date (YYYY-MM-DD or TODAY); not net revenue [REPORT_VIEW]\nADMIN_AUTOMATION_REVIEW — Review authoritative order, payment, reservation and notification delivery; no financial writes [ORDER_VIEW_ALL]\nPROMOTION_GET — Get promotion details [PROMOTION_VIEW]\nPROMOTION_CREATE — Create a DRAFT percentage promotion for one SKU; never activate. Require explicit name and start/end local dates (ISO 8601); do not invent missing values. [PROMOTION_MANAGE]\nPROMOTION_DISABLE — Disable a promotion by explicit ID; requires confirmation [PROMOTION_MANAGE]\nORDER_CANCEL — Cancel my pending order by explicit order number; requires confirmation [AUTHENTICATED]\nADMIN_IMPORT_DRAFT — Stage a category, branch, product, inventory or promotion draft using existing import schemas. toolType is a registered ImportTool name (CATEGORY_BULK_CREATE/UPDATE, BRANCH_BULK_CREATE/UPDATE, PRODUCT_BULK_CREATE/UPDATE, PRODUCT_SKU_BULK_CREATE, INVENTORY_STOCK_IN_BULK, INVENTORY_STOCK_ADJUST_BULK, PROMOTION_BULK_CREATE). valuesJson is a JSON object encoded as a string. No catalog write occurs until the existing validation and independent review/approval workflow completes. [IMPORT_UPLOAD]\nPRODUCT_VISUAL_SEARCH — Visual search requires an authenticated image upload; text cannot supply a trusted image [AUTHENTICATED]\nPRODUCT_DETAIL — Get real product details and selectable SKU variants [PUBLIC]\nPRODUCT_VARIANTS — Get real product details and selectable SKU variants [PUBLIC]\nPRODUCT_STOCK_CHECK — Get public SKU price and available stock [PUBLIC]\nCART_GET — Get the authenticated customer's cart. Use this when the customer wants to order or checkout but has not selected a real delivery address and payment method; the checkout card collects those choices. Never invent address IDs. [AUTHENTICATED]\nCART_ADD — Add a SKU to the owned cart after confirmation [AUTHENTICATED]\nCART_UPDATE — Set an owned cart item's quantity after confirmation [AUTHENTICATED]\nCART_REMOVE — Remove an owned cart item after confirmation [AUTHENTICATED]\nCHECKOUT_PREVIEW — Refresh cart prices and review a real delivery address and payment method before ordering. Requires a known owned address ID; otherwise use CART_GET to open checkout choices. [AUTHENTICATED]\nORDER_CREATE — Create an order only from an unexpired owned checkout review; requires explicit confirmation [AUTHENTICATED]\nORDER_LIST — List the authenticated customer's orders [AUTHENTICATED]\nPAYMENT_INITIATE_KHQR — Request the Payment Service's KHQR for an owned order after confirmation; never generate QR from model text [AUTHENTICATED]\nPAYMENT_GET_STATUS — Get authoritative payment status for an owned order; never infer payment from a screenshot [AUTHENTICATED]\nRETURN_GET_STATUS — Read the authenticated customer's return status [AUTHENTICATED]\nNOTIFICATION_LIST — List current customer notifications [AUTHENTICATED]",
+    "data": [
+      {
+        "requiredPermission": "PUBLIC",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "id"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "PRODUCT_GET",
+        "description": "Get an active product",
+        "method": "GET",
+        "path": "/internal/ai/products/{id}",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PUBLIC",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "query"
+          }
+        ],
+        "service": "ai-service",
+        "toolName": "KNOWLEDGE_SEARCH",
+        "description": "Retrieve approved policy, FAQ or help text. Never use for live price, stock, order or payment status.",
+        "method": "GET",
+        "path": "knowledge",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PUBLIC",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "boolean",
+            "required": false,
+            "name": "inStock"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "query"
+          },
+          {
+            "type": "number",
+            "required": false,
+            "name": "minPrice"
+          },
+          {
+            "type": "number",
+            "required": false,
+            "name": "maxPrice"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "PRODUCT_SEARCH",
+        "description": "Search active products by name, brand or category words with optional USD price and stock filters; at most 20 results",
+        "method": "GET",
+        "path": "/internal/ai/products",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PUBLIC",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "skuId"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "SKU_GET",
+        "description": "Get an active product SKU",
+        "method": "GET",
+        "path": "/internal/ai/skus/{skuId}",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "INVENTORY_VIEW",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "skuId"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "INVENTORY_GET",
+        "description": "Get inventory for SKU",
+        "method": "GET",
+        "path": "/internal/ai/inventory/{skuId}",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "INVENTORY_VIEW",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": false,
+            "name": "threshold"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "INVENTORY_LOW_STOCK",
+        "description": "Find low stock; default threshold 10, first 20 rows",
+        "method": "GET",
+        "path": "/internal/ai/inventory/low-stock",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "orderNumber"
+          }
+        ],
+        "service": "order-service",
+        "toolName": "ORDER_GET",
+        "description": "Get your own order by order number",
+        "method": "GET",
+        "path": "/internal/ai/orders/{orderNumber}",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "order-service",
+        "toolName": "MY_ORDERS",
+        "description": "List my latest 20 orders",
+        "method": "GET",
+        "path": "/internal/ai/orders",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "order-service",
+        "toolName": "MY_ORDER_STATUS",
+        "description": "Get my latest order status",
+        "method": "GET",
+        "path": "/internal/ai/orders/latest",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "id"
+          }
+        ],
+        "service": "payment-service",
+        "toolName": "MY_PAYMENT_STATUS",
+        "description": "Get my payment status by payment ID",
+        "method": "GET",
+        "path": "/internal/ai/payments/{id}",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "order-service",
+        "toolName": "MY_RETURNS",
+        "description": "List my latest 20 returns",
+        "method": "GET",
+        "path": "/internal/ai/returns",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "notification-service",
+        "toolName": "MY_NOTIFICATIONS",
+        "description": "List my latest 20 notifications",
+        "method": "GET",
+        "path": "/api/notifications",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "ADMINISTRATOR",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "ai-service",
+        "toolName": "ADMIN_TOOL_LIST",
+        "description": "List every enabled operation this admin is currently permitted to use, with service, fixed endpoint, arguments and confirmation requirement. Does not grant access to unregistered endpoints or SQL.",
+        "method": "GET",
+        "path": "registered-tools",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "ADMINISTRATOR",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "admin-service",
+        "toolName": "ADMIN_SERVICE_STATUS",
+        "description": "Read live discovered microservice names, descriptions and health status; no system changes",
+        "method": "GET",
+        "path": "/api/v1/admin/monitor/services",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "STOREFRONT_ACCESS_VIEW",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "admin-service",
+        "toolName": "ADMIN_STOREFRONT_ACCESS",
+        "description": "Read actual storefront guest browsing, review, cart, checkout, payment and tracking feature flags",
+        "method": "GET",
+        "path": "/api/v1/admin/storefront/access-settings",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PROMOTION_VIEW",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "string",
+            "required": false,
+            "name": "status"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "ADMIN_PROMOTION_LIST",
+        "description": "List actual promotions by optional DRAFT/SCHEDULED/ACTIVE/EXPIRED/DISABLED status; first 20 records",
+        "method": "GET",
+        "path": "/api/v1/admin/promotions",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PROMOTION_VIEW",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "id"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "ADMIN_PROMOTION_SKUS",
+        "description": "Get real SKU IDs assigned to a promotion; intersect with search_products SKU IDs to find expired promotions for a brand",
+        "method": "GET",
+        "path": "/api/v1/admin/promotions/{id}/skus",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "ORDER_VIEW_ALL",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "string",
+            "required": false,
+            "name": "date"
+          },
+          {
+            "type": "string",
+            "required": false,
+            "name": "status"
+          }
+        ],
+        "service": "order-service",
+        "toolName": "ADMIN_ORDER_LIST",
+        "description": "List latest 20 orders by optional exact status and date (YYYY-MM-DD or TODAY)",
+        "method": "GET",
+        "path": "/internal/ai/orders/admin",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PAYMENT_VIEW_ALL",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "string",
+            "required": false,
+            "name": "date"
+          },
+          {
+            "type": "string",
+            "required": false,
+            "name": "status"
+          }
+        ],
+        "service": "payment-service",
+        "toolName": "ADMIN_PAYMENT_LIST",
+        "description": "List latest 20 payments by optional exact status and date (YYYY-MM-DD or TODAY)",
+        "method": "GET",
+        "path": "/internal/ai/payments/admin",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "REPORT_VIEW",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "order-service",
+        "toolName": "ADMIN_ORDER_SUMMARY",
+        "description": "Count all orders by status",
+        "method": "GET",
+        "path": "/internal/ai/orders/summary",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "REPORT_VIEW",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "date"
+          }
+        ],
+        "service": "payment-service",
+        "toolName": "ADMIN_REVENUE_SUMMARY",
+        "description": "Sum completed payments by currency for an explicit date (YYYY-MM-DD or TODAY); not net revenue",
+        "method": "GET",
+        "path": "/internal/ai/payments/revenue",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "ORDER_VIEW_ALL",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "id"
+          }
+        ],
+        "service": "order-service",
+        "toolName": "ADMIN_AUTOMATION_REVIEW",
+        "description": "Review authoritative order, payment, reservation and notification delivery; no financial writes",
+        "method": "GET",
+        "path": "/internal/ai/orders/automation/{id}",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PROMOTION_VIEW",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "id"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "PROMOTION_GET",
+        "description": "Get promotion details",
+        "method": "GET",
+        "path": "/internal/ai/promotions/{id}",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PROMOTION_MANAGE",
+        "confirmationRequired": true,
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "endAt"
+          },
+          {
+            "type": "integer",
+            "required": true,
+            "name": "skuId"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "startAt"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "name"
+          },
+          {
+            "type": "number",
+            "required": true,
+            "name": "discount"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "PROMOTION_CREATE",
+        "description": "Create a DRAFT percentage promotion for one SKU; never activate. Require explicit name and start/end local dates (ISO 8601); do not invent missing values.",
+        "method": "POST",
+        "path": "/internal/ai/promotions",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PROMOTION_MANAGE",
+        "confirmationRequired": true,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "id"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "PROMOTION_DISABLE",
+        "description": "Disable a promotion by explicit ID; requires confirmation",
+        "method": "POST",
+        "path": "/internal/ai/promotions/{id}/disable",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": true,
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "orderNumber"
+          }
+        ],
+        "service": "order-service",
+        "toolName": "ORDER_CANCEL",
+        "description": "Cancel my pending order by explicit order number; requires confirmation",
+        "method": "POST",
+        "path": "/internal/ai/orders/{number}/cancel",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "IMPORT_UPLOAD",
+        "confirmationRequired": true,
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "valuesJson"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "toolType"
+          }
+        ],
+        "service": "ai-service",
+        "toolName": "ADMIN_IMPORT_DRAFT",
+        "description": "Stage a category, branch, product, inventory or promotion draft using existing import schemas. toolType is a registered ImportTool name (CATEGORY_BULK_CREATE/UPDATE, BRANCH_BULK_CREATE/UPDATE, PRODUCT_BULK_CREATE/UPDATE, PRODUCT_SKU_BULK_CREATE, INVENTORY_STOCK_IN_BULK, INVENTORY_STOCK_ADJUST_BULK, PROMOTION_BULK_CREATE). valuesJson is a JSON object encoded as a string. No catalog write occurs until the existing validation and independent review/approval workflow completes.",
+        "method": "POST",
+        "path": "/api/ai/imports",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "uploadId"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "PRODUCT_VISUAL_SEARCH",
+        "description": "Visual search requires an authenticated image upload; text cannot supply a trusted image",
+        "method": "POST",
+        "path": "/api/v1/product-scanner/recognize",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PUBLIC",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "id"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "PRODUCT_DETAIL",
+        "description": "Get real product details and selectable SKU variants",
+        "method": "GET",
+        "path": "/internal/ai/products/{id}",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PUBLIC",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "id"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "PRODUCT_VARIANTS",
+        "description": "Get real product details and selectable SKU variants",
+        "method": "GET",
+        "path": "/internal/ai/products/{id}",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "PUBLIC",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "skuId"
+          }
+        ],
+        "service": "catalog-service",
+        "toolName": "PRODUCT_STOCK_CHECK",
+        "description": "Get public SKU price and available stock",
+        "method": "GET",
+        "path": "/internal/ai/skus/{skuId}",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "order-service",
+        "toolName": "CART_GET",
+        "description": "Get the authenticated customer's cart. Use this when the customer wants to order or checkout but has not selected a real delivery address and payment method; the checkout card collects those choices. Never invent address IDs.",
+        "method": "GET",
+        "path": "/internal/ai/shopping/cart",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": true,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "skuId"
+          },
+          {
+            "type": "integer",
+            "required": true,
+            "name": "quantity"
+          }
+        ],
+        "service": "order-service",
+        "toolName": "CART_ADD",
+        "description": "Add a SKU to the owned cart after confirmation",
+        "method": "POST",
+        "path": "/internal/ai/shopping/cart/add",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": true,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "skuId"
+          },
+          {
+            "type": "integer",
+            "required": true,
+            "name": "cartItemId"
+          },
+          {
+            "type": "integer",
+            "required": true,
+            "name": "quantity"
+          }
+        ],
+        "service": "order-service",
+        "toolName": "CART_UPDATE",
+        "description": "Set an owned cart item's quantity after confirmation",
+        "method": "POST",
+        "path": "/internal/ai/shopping/cart/update",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": true,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "cartItemId"
+          }
+        ],
+        "service": "order-service",
+        "toolName": "CART_REMOVE",
+        "description": "Remove an owned cart item after confirmation",
+        "method": "POST",
+        "path": "/internal/ai/shopping/cart/remove",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "paymentMethod"
+          },
+          {
+            "type": "integer",
+            "required": true,
+            "name": "addressId"
+          }
+        ],
+        "service": "order-service",
+        "toolName": "CHECKOUT_PREVIEW",
+        "description": "Refresh cart prices and review a real delivery address and payment method before ordering. Requires a known owned address ID; otherwise use CART_GET to open checkout choices.",
+        "method": "GET",
+        "path": "/internal/ai/shopping/checkout-preview",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": true,
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "reviewId"
+          }
+        ],
+        "service": "order-service",
+        "toolName": "ORDER_CREATE",
+        "description": "Create an order only from an unexpired owned checkout review; requires explicit confirmation",
+        "method": "POST",
+        "path": "/internal/ai/shopping/orders",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "order-service",
+        "toolName": "ORDER_LIST",
+        "description": "List the authenticated customer's orders",
+        "method": "GET",
+        "path": "/internal/ai/orders",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": true,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "orderId"
+          }
+        ],
+        "service": "payment-service",
+        "toolName": "PAYMENT_INITIATE_KHQR",
+        "description": "Request the Payment Service's KHQR for an owned order after confirmation; never generate QR from model text",
+        "method": "GET",
+        "path": "/api/v1/payments/orders/{orderId}/qr",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [
+          {
+            "type": "integer",
+            "required": true,
+            "name": "orderId"
+          }
+        ],
+        "service": "payment-service",
+        "toolName": "PAYMENT_GET_STATUS",
+        "description": "Get authoritative payment status for an owned order; never infer payment from a screenshot",
+        "method": "GET",
+        "path": "/api/v1/payments/orders/{orderId}/qr",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "order-service",
+        "toolName": "RETURN_GET_STATUS",
+        "description": "Read the authenticated customer's return status",
+        "method": "GET",
+        "path": "/internal/ai/returns",
+        "enabled": true
+      },
+      {
+        "requiredPermission": "AUTHENTICATED",
+        "confirmationRequired": false,
+        "parameters": [],
+        "service": "notification-service",
+        "toolName": "NOTIFICATION_LIST",
+        "description": "List current customer notifications",
+        "method": "GET",
+        "path": "/api/notifications",
+        "enabled": true
+      }
+    ],
+    "seconds": 1.97
+  },
+  {
+    "question": "Show the actual health of all microservices.",
+    "http": 200,
+    "intent": "PRODUCT_SEARCH",
+    "status": "SUCCESS",
+    "errorCode": null,
+    "message": "No matching products found. Try another name or change the price range.",
+    "data": [],
+    "seconds": 0.22
+  }
+]

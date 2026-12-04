@@ -19,6 +19,7 @@ import java.util.Optional;
 
 @Repository
 public interface RefundRepository extends JpaRepository<Refund, Long> {
+    Page<Refund> findByCustomerId(Long customerId, Pageable pageable);
 
     Optional<Refund> findByRefundId(String refundId);
 

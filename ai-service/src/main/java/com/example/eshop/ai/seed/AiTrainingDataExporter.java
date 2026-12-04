@@ -28,7 +28,7 @@ public final class AiTrainingDataExporter {
                 || count > AiTrainingSeedData.MAX_SIZE
                 || count % 2 != 0) {
             throw new IllegalArgumentException(
-                    "Row count must be even and between 2 and 10,000,000"
+                    "Row count must be even and between 2 and 100,000,000"
             );
         }
 
@@ -64,6 +64,9 @@ public final class AiTrainingDataExporter {
                 writer.newLine();
 
                 if ((i + 1) % 100_000 == 0) {
+                    if (Files.getFileStore(partial).getUsableSpace() < 5L * 1024 * 1024 * 1024) {
+                        throw new IllegalStateException("Stopped export: less than 5 GiB free disk space; partial file retained");
+                    }
                     System.out.println(
                             "Exported " + (i + 1) + " / " + count
                     );

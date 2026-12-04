@@ -44,7 +44,7 @@ public class AiTrainingDataSeeder implements ApplicationRunner {
                 || target > AiTrainingSeedData.MAX_SIZE
                 || target % 2 != 0) {
             throw new IllegalArgumentException(
-                    "Seed target must be even, between 2 and 10,000,000"
+                    "Seed target must be even, between 2 and 100,000,000"
             );
         }
 

@@ -1,0 +1,2 @@
+Warning: Ephemeral token support is experimental and may change in future versions.
+{"passed":true,"audioChunks":90,"turns":[{"tools":[{"name":"list_products","status":"SUCCESS","errorCode":null}],"hasLiveProductName":true},{"tools":[{"name":"get_my_commerce_overview","status":"SUCCESS","errorCode":null}],"hasLiveProductName":false}]}

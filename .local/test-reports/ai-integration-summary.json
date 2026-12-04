@@ -1,0 +1,114 @@
+{
+  "certificationComplete": false,
+  "liveChecks": {
+    "core": 35,
+    "conversation": 2,
+    "paymentOwnershipAndHealth": 5,
+    "total": 42,
+    "failed": 0
+  },
+  "focusedJava": {
+    "tests": 89,
+    "failures": 0
+  },
+  "inferenceTests": 146,
+  "postgresIntents": 57,
+  "voice": {
+    "passed": true,
+    "audioChunks": 90,
+    "spokenFactsMatched": true
+  },
+  "registeredTools": 53,
+  "verifiedChatTools": 24,
+  "verifiedToolOnly": [
+    "PRODUCT_STOCK_CHECK"
+  ],
+  "failedExercisedTools": [],
+  "health": [
+    {
+      "name": "admin-service",
+      "description": "Administration and monitoring",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.212962078Z"
+    },
+    {
+      "name": "ai-inference",
+      "description": "AI intent routing provider adapter",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.086412477Z"
+    },
+    {
+      "name": "ai-service",
+      "description": "AI orchestration, tools and execution history",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.166820170Z"
+    },
+    {
+      "name": "api-gateway",
+      "description": "API routing",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.086412497Z"
+    },
+    {
+      "name": "auth-service",
+      "description": "Identity, customers and permissions",
+      "status": "UNKNOWN",
+      "detail": "Health probe failed: HttpTimeoutException",
+      "checkedAt": "2026-10-25T14:49:15.011768362Z"
+    },
+    {
+      "name": "catalog-service",
+      "description": "Products, categories, brands, SKUs and inventory",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.086415522Z"
+    },
+    {
+      "name": "discovery-server",
+      "description": "Eureka service discovery",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.086421964Z"
+    },
+    {
+      "name": "notification-service",
+      "description": "Notifications",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.086424760Z"
+    },
+    {
+      "name": "order-service",
+      "description": "Orders, returns and refunds",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.104335874Z"
+    },
+    {
+      "name": "payment-service",
+      "description": "Payments and transactions",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:49:13.172183202Z"
+    }
+  ],
+  "voiceUsage": {
+    "remainingToday": 0,
+    "timezone": "Asia/Phnom_Penh",
+    "dailyLimit": 5,
+    "retryAfterSeconds": 0,
+    "maxDurationSeconds": 300,
+    "usedToday": 5,
+    "reservedToday": 0
+  },
+  "remaining": [
+    "Customer credentials absent: signed-in customer/chat/foreign-account tests not run",
+    "No populated promotion/return/refund records for those flow tests",
+    "Auth health probe times out; identity reads succeed",
+    "Microphone capture and browser speaker playback not verified"
+  ]
+}

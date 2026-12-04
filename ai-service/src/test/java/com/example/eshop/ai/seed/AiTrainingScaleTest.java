@@ -8,7 +8,7 @@ import static org.assertj.core.api.Assertions.*;
 class AiTrainingScaleTest {
     @Test void contextsAreUniqueAndPreserveProductSplitsAndResponses() {
         var keys = new HashSet<String>();
-        for (int context = 0; context < 100; context++) {
+        for (int context = 0; context < 1000; context++) {
             for (int base : new int[]{0,1,2498,2499,99998,99999}) {
                 var row = AiTrainingSeedData.exampleAt(context * 100_000 + base);
                 var original = AiTrainingSeedData.exampleAt(base);
@@ -24,13 +24,13 @@ class AiTrainingScaleTest {
         var batch = AiTrainingSeedData.batch(99_998, 6);
         assertThat(batch).hasSize(6);
         for (int i=0; i<6; i++) assertThat(batch.get(i)).isEqualTo(AiTrainingSeedData.exampleAt(99_998+i));
-        assertThat(AiTrainingSeedData.batch(9_999_998,2)).hasSize(2);
+        assertThat(AiTrainingSeedData.batch(99_999_998,2)).hasSize(2);
         assertThatThrownBy(() -> AiTrainingSeedData.batch(0,10_001)).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> AiTrainingSeedData.exampleAt(10_000_000)).isInstanceOf(IndexOutOfBoundsException.class);
+        assertThatThrownBy(() -> AiTrainingSeedData.exampleAt(100_000_000)).isInstanceOf(IndexOutOfBoundsException.class);
     }
     @Test void exportedJsonIsBilingualDraftAndEscapesQuotesAndNewlines() throws Exception {
         var mapper = new ObjectMapper();
-        for (int index : new int[]{0,1,100_000,100_001,9_999_999}) {
+        for (int index : new int[]{0,1,100_000,100_001,9_999_999,10_000_000,99_999_999}) {
             var row = AiTrainingSeedData.exampleAt(index);
             var json = mapper.readTree(AiTrainingDataExporter.toJson(row));
             assertThat(json.get("review_status").asText()).isEqualTo("DRAFT");

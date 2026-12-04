@@ -1,0 +1,1511 @@
+{
+  "checks": [
+    {
+      "check": "ESHOP_TEST_ADMIN login",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "catalog browse service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "PRODUCT_LIST",
+      "errorCode": null,
+      "totalRecords": 12
+    },
+    {
+      "check": "chat includes actual product name",
+      "passed": true
+    },
+    {
+      "check": "database-backed SKU inventory",
+      "passed": true,
+      "skuId": 1
+    },
+    {
+      "check": "catalog Khmer browse service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "PRODUCT_LIST",
+      "errorCode": null,
+      "totalRecords": 12
+    },
+    {
+      "check": "catalog descriptions prices service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "PRODUCT_LIST",
+      "errorCode": null,
+      "totalRecords": 12
+    },
+    {
+      "check": "catalog metadata service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "CATALOG_METADATA",
+      "errorCode": null
+    },
+    {
+      "check": "catalog pagination service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "PRODUCT_LIST",
+      "errorCode": null,
+      "totalRecords": 12
+    },
+    {
+      "check": "owned orders service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "MY_ORDERS",
+      "errorCode": null,
+      "records": 15
+    },
+    {
+      "check": "chat execution persisted with correlation ID",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "check": "latest order service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "MY_ORDER_STATUS",
+      "errorCode": null
+    },
+    {
+      "check": "owned payments service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "MY_PAYMENTS",
+      "errorCode": null,
+      "records": 1
+    },
+    {
+      "check": "owned refunds service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "MY_REFUNDS",
+      "errorCode": null,
+      "records": 0
+    },
+    {
+      "check": "admin promotions service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "ADMIN_PROMOTION_LIST",
+      "errorCode": null,
+      "totalRecords": 0
+    },
+    {
+      "check": "admin refunds service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "ADMIN_REFUNDS",
+      "errorCode": null,
+      "records": 0
+    },
+    {
+      "check": "Nike stock empty search service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "PRODUCT_SEARCH",
+      "errorCode": null,
+      "records": 0
+    },
+    {
+      "check": "Khmer iPhone stock service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "PRODUCT_SEARCH",
+      "errorCode": null,
+      "records": 0
+    },
+    {
+      "check": "owned returns service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "MY_RETURNS",
+      "errorCode": null,
+      "records": 0
+    },
+    {
+      "check": "owned notifications service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "MY_NOTIFICATIONS",
+      "errorCode": null,
+      "totalRecords": 22
+    },
+    {
+      "check": "owned identity service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "MY_PROFILE",
+      "errorCode": null
+    },
+    {
+      "check": "admin users service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "ADMIN_USER_LIST",
+      "errorCode": null,
+      "records": 2
+    },
+    {
+      "check": "admin orders service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "ADMIN_ORDER_LIST",
+      "errorCode": null,
+      "records": 16
+    },
+    {
+      "check": "admin payments service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "ADMIN_PAYMENT_LIST",
+      "errorCode": null,
+      "records": 2
+    },
+    {
+      "check": "admin returns service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "ADMIN_RETURN_LIST",
+      "errorCode": null,
+      "records": 0
+    },
+    {
+      "check": "admin low stock service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "INVENTORY_LOW_STOCK",
+      "errorCode": null,
+      "totalRecords": 2
+    },
+    {
+      "check": "health service/tool/chat equality",
+      "passed": true,
+      "serviceHttp": 200,
+      "toolHttp": 200,
+      "chatHttp": 200,
+      "intent": "ADMIN_SERVICE_STATUS",
+      "errorCode": null,
+      "records": 10
+    },
+    {
+      "check": "chat ADMIN_AUDIT_LOG",
+      "passed": true,
+      "http": 200,
+      "intent": "ADMIN_AUDIT_LOG"
+    },
+    {
+      "check": "chat ADMIN_TOOL_LIST",
+      "passed": true,
+      "http": 200,
+      "intent": "ADMIN_TOOL_LIST"
+    },
+    {
+      "check": "chat MY_COMMERCE_OVERVIEW",
+      "passed": true,
+      "http": 200,
+      "intent": "MY_COMMERCE_OVERVIEW"
+    },
+    {
+      "check": "chat READ_BATCH",
+      "passed": true,
+      "http": 200,
+      "intent": "READ_BATCH"
+    },
+    {
+      "check": "reject invalid or write batch PRODUCT_LIST",
+      "passed": true,
+      "http": 422
+    },
+    {
+      "check": "reject invalid or write batch PRODUCT_LIST",
+      "passed": true,
+      "http": 422
+    },
+    {
+      "check": "reject invalid or write batch READ_BATCH",
+      "passed": true,
+      "http": 403
+    },
+    {
+      "check": "guest catalog respects storefront access",
+      "passed": true,
+      "http": 200,
+      "guestBrowsing": true
+    },
+    {
+      "check": "anonymous admin tool denied",
+      "passed": true,
+      "http": 401
+    }
+  ],
+  "startedAt": "2026-10-25T14:24:03Z",
+  "health": [
+    {
+      "name": "admin-service",
+      "description": "Administration and monitoring",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:26:32.582189878Z"
+    },
+    {
+      "name": "ai-inference",
+      "description": "AI intent routing provider adapter",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:26:32.562046338Z"
+    },
+    {
+      "name": "ai-service",
+      "description": "AI orchestration, tools and execution history",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:26:32.577854743Z"
+    },
+    {
+      "name": "api-gateway",
+      "description": "API routing",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:26:32.568150884Z"
+    },
+    {
+      "name": "auth-service",
+      "description": "Identity, customers and permissions",
+      "status": "UNKNOWN",
+      "detail": "Health probe failed: HttpTimeoutException",
+      "checkedAt": "2026-10-25T14:26:34.570461395Z"
+    },
+    {
+      "name": "catalog-service",
+      "description": "Products, categories, brands, SKUs and inventory",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:26:32.573779205Z"
+    },
+    {
+      "name": "discovery-server",
+      "description": "Eureka service discovery",
+      "status": "UNKNOWN",
+      "detail": "Health probe failed: ConnectException",
+      "checkedAt": "2026-10-25T14:26:32.560191979Z"
+    },
+    {
+      "name": "notification-service",
+      "description": "Notifications",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:26:32.575856473Z"
+    },
+    {
+      "name": "order-service",
+      "description": "Orders, returns and refunds",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:26:32.587508007Z"
+    },
+    {
+      "name": "payment-service",
+      "description": "Payments and transactions",
+      "status": "UP",
+      "detail": "All discovered instances healthy",
+      "checkedAt": "2026-10-25T14:26:32.574109595Z"
+    }
+  ],
+  "healthObservations": {
+    "service": [
+      {
+        "name": "admin-service",
+        "description": "Administration and monitoring",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:26.322880815Z"
+      },
+      {
+        "name": "ai-inference",
+        "description": "AI intent routing provider adapter",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:26.189224028Z"
+      },
+      {
+        "name": "ai-service",
+        "description": "AI orchestration, tools and execution history",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:26.285172966Z"
+      },
+      {
+        "name": "api-gateway",
+        "description": "API routing",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:26.533135890Z"
+      },
+      {
+        "name": "auth-service",
+        "description": "Identity, customers and permissions",
+        "status": "UNKNOWN",
+        "detail": "Health probe failed: HttpTimeoutException",
+        "checkedAt": "2026-10-25T14:26:28.536124775Z"
+      },
+      {
+        "name": "catalog-service",
+        "description": "Products, categories, brands, SKUs and inventory",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:26.291647706Z"
+      },
+      {
+        "name": "discovery-server",
+        "description": "Eureka service discovery",
+        "status": "UNKNOWN",
+        "detail": "Health probe failed: ConnectException",
+        "checkedAt": "2026-10-25T14:26:26.165127140Z"
+      },
+      {
+        "name": "notification-service",
+        "description": "Notifications",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:26.287575314Z"
+      },
+      {
+        "name": "order-service",
+        "description": "Orders, returns and refunds",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:26.384447335Z"
+      },
+      {
+        "name": "payment-service",
+        "description": "Payments and transactions",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:26.285172956Z"
+      }
+    ],
+    "tool": [
+      {
+        "name": "admin-service",
+        "description": "Administration and monitoring",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:29.288931098Z"
+      },
+      {
+        "name": "ai-inference",
+        "description": "AI intent routing provider adapter",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:29.263054150Z"
+      },
+      {
+        "name": "ai-service",
+        "description": "AI orchestration, tools and execution history",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:29.284249103Z"
+      },
+      {
+        "name": "api-gateway",
+        "description": "API routing",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:29.276197764Z"
+      },
+      {
+        "name": "auth-service",
+        "description": "Identity, customers and permissions",
+        "status": "UNKNOWN",
+        "detail": "Health probe failed: HttpTimeoutException",
+        "checkedAt": "2026-10-25T14:26:31.279117779Z"
+      },
+      {
+        "name": "catalog-service",
+        "description": "Products, categories, brands, SKUs and inventory",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:29.281315117Z"
+      },
+      {
+        "name": "discovery-server",
+        "description": "Eureka service discovery",
+        "status": "UNKNOWN",
+        "detail": "Health probe failed: ConnectException",
+        "checkedAt": "2026-10-25T14:26:29.261538296Z"
+      },
+      {
+        "name": "notification-service",
+        "description": "Notifications",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:29.278285903Z"
+      },
+      {
+        "name": "order-service",
+        "description": "Orders, returns and refunds",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:29.290807590Z"
+      },
+      {
+        "name": "payment-service",
+        "description": "Payments and transactions",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:29.279800645Z"
+      }
+    ],
+    "chat": [
+      {
+        "name": "admin-service",
+        "description": "Administration and monitoring",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:32.582189878Z"
+      },
+      {
+        "name": "ai-inference",
+        "description": "AI intent routing provider adapter",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:32.562046338Z"
+      },
+      {
+        "name": "ai-service",
+        "description": "AI orchestration, tools and execution history",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:32.577854743Z"
+      },
+      {
+        "name": "api-gateway",
+        "description": "API routing",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:32.568150884Z"
+      },
+      {
+        "name": "auth-service",
+        "description": "Identity, customers and permissions",
+        "status": "UNKNOWN",
+        "detail": "Health probe failed: HttpTimeoutException",
+        "checkedAt": "2026-10-25T14:26:34.570461395Z"
+      },
+      {
+        "name": "catalog-service",
+        "description": "Products, categories, brands, SKUs and inventory",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:32.573779205Z"
+      },
+      {
+        "name": "discovery-server",
+        "description": "Eureka service discovery",
+        "status": "UNKNOWN",
+        "detail": "Health probe failed: ConnectException",
+        "checkedAt": "2026-10-25T14:26:32.560191979Z"
+      },
+      {
+        "name": "notification-service",
+        "description": "Notifications",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:32.575856473Z"
+      },
+      {
+        "name": "order-service",
+        "description": "Orders, returns and refunds",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:32.587508007Z"
+      },
+      {
+        "name": "payment-service",
+        "description": "Payments and transactions",
+        "status": "UP",
+        "detail": "All discovered instances healthy",
+        "checkedAt": "2026-10-25T14:26:32.574109595Z"
+      }
+    ]
+  },
+  "registeredTools": [
+    {
+      "method": "GET",
+      "description": "Read the caller's actual refund requests, amounts and settlement status",
+      "toolName": "MY_REFUNDS",
+      "service": "order-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/refunds"
+    },
+    {
+      "method": "GET",
+      "description": "Read refund requests and statuses across customers, when authorized",
+      "toolName": "ADMIN_REFUNDS",
+      "service": "order-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "RETURN_VIEW_ALL",
+      "enabled": true,
+      "path": "/internal/ai/refunds/admin"
+    },
+    {
+      "method": "GET",
+      "description": "Answer multi-service questions by executing up to four authorized READ_ONLY tools. requestsJson is a JSON array encoded as a string, each entry {tool: registered intent name, parameters: object}. Never include writes or nested READ_BATCH. Only use names from the supplied catalog.",
+      "toolName": "READ_BATCH",
+      "service": "ai-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "string",
+          "name": "requestsJson"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PUBLIC",
+      "enabled": true,
+      "path": "read-batch"
+    },
+    {
+      "method": "GET",
+      "description": "Browse ALL active products with names, descriptions, SKU prices, attributes, stock and promotions. Optional query filters by brand/category/name; page starts at 1, size at most 50.",
+      "toolName": "PRODUCT_LIST",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": false,
+          "type": "integer",
+          "name": "page"
+        },
+        {
+          "required": false,
+          "type": "integer",
+          "name": "size"
+        },
+        {
+          "required": false,
+          "type": "string",
+          "name": "query"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PUBLIC",
+      "enabled": true,
+      "path": "/internal/ai/catalog/products"
+    },
+    {
+      "method": "GET",
+      "description": "List live categories, subcategories and brands, including IDs and descriptions",
+      "toolName": "CATALOG_METADATA",
+      "service": "catalog-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "PUBLIC",
+      "enabled": true,
+      "path": "/internal/ai/catalog/metadata"
+    },
+    {
+      "method": "GET",
+      "description": "Read the signed-in user's own username, roles and current permissions",
+      "toolName": "MY_PROFILE",
+      "service": "auth-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/profile"
+    },
+    {
+      "method": "GET",
+      "description": "Read the signed-in user's latest payments and verified transaction statuses; no payment ID needed",
+      "toolName": "MY_PAYMENTS",
+      "service": "payment-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/payments/mine"
+    },
+    {
+      "method": "GET",
+      "description": "Combine the signed-in user's orders, payments, returns and notifications from all four live APIs. Report each unavailable source separately.",
+      "toolName": "MY_COMMERCE_OVERVIEW",
+      "service": "ai-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "commerce-overview"
+    },
+    {
+      "method": "GET",
+      "description": "Get an active product",
+      "toolName": "PRODUCT_GET",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "id"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PUBLIC",
+      "enabled": true,
+      "path": "/internal/ai/products/{id}"
+    },
+    {
+      "method": "GET",
+      "description": "Retrieve approved policy, FAQ or help text. Never use for live price, stock, order or payment status.",
+      "toolName": "KNOWLEDGE_SEARCH",
+      "service": "ai-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "string",
+          "name": "query"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PUBLIC",
+      "enabled": true,
+      "path": "knowledge"
+    },
+    {
+      "method": "GET",
+      "description": "Search active products by name, brand or category words with optional USD price and stock filters; at most 20 results",
+      "toolName": "PRODUCT_SEARCH",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": false,
+          "type": "number",
+          "name": "maxPrice"
+        },
+        {
+          "required": false,
+          "type": "number",
+          "name": "minPrice"
+        },
+        {
+          "required": true,
+          "type": "string",
+          "name": "query"
+        },
+        {
+          "required": false,
+          "type": "boolean",
+          "name": "inStock"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PUBLIC",
+      "enabled": true,
+      "path": "/internal/ai/products"
+    },
+    {
+      "method": "GET",
+      "description": "Get an active product SKU",
+      "toolName": "SKU_GET",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "skuId"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PUBLIC",
+      "enabled": true,
+      "path": "/internal/ai/skus/{skuId}"
+    },
+    {
+      "method": "GET",
+      "description": "Get inventory for SKU",
+      "toolName": "INVENTORY_GET",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "skuId"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "INVENTORY_VIEW",
+      "enabled": true,
+      "path": "/internal/ai/inventory/{skuId}"
+    },
+    {
+      "method": "GET",
+      "description": "Find low stock; default threshold 10, first 20 rows",
+      "toolName": "INVENTORY_LOW_STOCK",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": false,
+          "type": "integer",
+          "name": "threshold"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "INVENTORY_VIEW",
+      "enabled": true,
+      "path": "/internal/ai/inventory/low-stock"
+    },
+    {
+      "method": "GET",
+      "description": "Get your own order by order number",
+      "toolName": "ORDER_GET",
+      "service": "order-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "string",
+          "name": "orderNumber"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/orders/{orderNumber}"
+    },
+    {
+      "method": "GET",
+      "description": "List my latest 20 orders",
+      "toolName": "MY_ORDERS",
+      "service": "order-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/orders"
+    },
+    {
+      "method": "GET",
+      "description": "Get my latest order status",
+      "toolName": "MY_ORDER_STATUS",
+      "service": "order-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/orders/latest"
+    },
+    {
+      "method": "GET",
+      "description": "Get my payment status by payment ID",
+      "toolName": "MY_PAYMENT_STATUS",
+      "service": "payment-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "id"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/payments/{id}"
+    },
+    {
+      "method": "GET",
+      "description": "List my latest 20 returns",
+      "toolName": "MY_RETURNS",
+      "service": "order-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/returns"
+    },
+    {
+      "method": "GET",
+      "description": "List my latest 20 notifications",
+      "toolName": "MY_NOTIFICATIONS",
+      "service": "notification-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/api/notifications"
+    },
+    {
+      "method": "GET",
+      "description": "List every enabled operation this admin is currently permitted to use, with service, fixed endpoint, arguments and confirmation requirement. Does not grant access to unregistered endpoints or SQL.",
+      "toolName": "ADMIN_TOOL_LIST",
+      "service": "ai-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "ADMINISTRATOR",
+      "enabled": true,
+      "path": "registered-tools"
+    },
+    {
+      "method": "GET",
+      "description": "Read live discovered microservice names, descriptions and health status; no system changes",
+      "toolName": "ADMIN_SERVICE_STATUS",
+      "service": "admin-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "ADMINISTRATOR",
+      "enabled": true,
+      "path": "/api/v1/admin/monitor/services"
+    },
+    {
+      "method": "GET",
+      "description": "Read actual storefront guest browsing, review, cart, checkout, payment and tracking feature flags",
+      "toolName": "ADMIN_STOREFRONT_ACCESS",
+      "service": "admin-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "STOREFRONT_ACCESS_VIEW",
+      "enabled": true,
+      "path": "/api/v1/admin/storefront/access-settings"
+    },
+    {
+      "method": "GET",
+      "description": "List actual promotions by optional DRAFT/SCHEDULED/ACTIVE/EXPIRED/DISABLED status; first 20 records",
+      "toolName": "ADMIN_PROMOTION_LIST",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": false,
+          "type": "string",
+          "name": "status"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PROMOTION_VIEW",
+      "enabled": true,
+      "path": "/api/v1/admin/promotions"
+    },
+    {
+      "method": "GET",
+      "description": "Get real SKU IDs assigned to a promotion; intersect with search_products SKU IDs to find expired promotions for a brand",
+      "toolName": "ADMIN_PROMOTION_SKUS",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "id"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PROMOTION_VIEW",
+      "enabled": true,
+      "path": "/api/v1/admin/promotions/{id}/skus"
+    },
+    {
+      "method": "GET",
+      "description": "List latest 20 orders by optional exact status and date (YYYY-MM-DD or TODAY)",
+      "toolName": "ADMIN_ORDER_LIST",
+      "service": "order-service",
+      "parameters": [
+        {
+          "required": false,
+          "type": "string",
+          "name": "date"
+        },
+        {
+          "required": false,
+          "type": "string",
+          "name": "status"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "ORDER_VIEW_ALL",
+      "enabled": true,
+      "path": "/internal/ai/orders/admin"
+    },
+    {
+      "method": "GET",
+      "description": "List latest 20 payments by optional exact status and date (YYYY-MM-DD or TODAY)",
+      "toolName": "ADMIN_PAYMENT_LIST",
+      "service": "payment-service",
+      "parameters": [
+        {
+          "required": false,
+          "type": "string",
+          "name": "date"
+        },
+        {
+          "required": false,
+          "type": "string",
+          "name": "status"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PAYMENT_VIEW_ALL",
+      "enabled": true,
+      "path": "/internal/ai/payments/admin"
+    },
+    {
+      "method": "GET",
+      "description": "List latest 20 returns, optionally by exact status",
+      "toolName": "ADMIN_RETURN_LIST",
+      "service": "order-service",
+      "parameters": [
+        {
+          "required": false,
+          "type": "string",
+          "name": "status"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "RETURN_VIEW_ALL",
+      "enabled": true,
+      "path": "/internal/ai/returns/admin"
+    },
+    {
+      "method": "GET",
+      "description": "Count all orders by status",
+      "toolName": "ADMIN_ORDER_SUMMARY",
+      "service": "order-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "REPORT_VIEW",
+      "enabled": true,
+      "path": "/internal/ai/orders/summary"
+    },
+    {
+      "method": "GET",
+      "description": "List latest 20 accounts without credentials or personal contact details",
+      "toolName": "ADMIN_USER_LIST",
+      "service": "auth-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "USER_VIEW",
+      "enabled": true,
+      "path": "/internal/ai/users"
+    },
+    {
+      "method": "GET",
+      "description": "Sum completed payments by currency for an explicit date (YYYY-MM-DD or TODAY); not net revenue",
+      "toolName": "ADMIN_REVENUE_SUMMARY",
+      "service": "payment-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "string",
+          "name": "date"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "REPORT_VIEW",
+      "enabled": true,
+      "path": "/internal/ai/payments/revenue"
+    },
+    {
+      "method": "GET",
+      "description": "Read latest 20 AI execution audit records, optionally filtered by requestId; excludes raw snapshots",
+      "toolName": "ADMIN_AUDIT_LOG",
+      "service": "ai-service",
+      "parameters": [
+        {
+          "required": false,
+          "type": "string",
+          "name": "requestId"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "AUDIT_VIEW",
+      "enabled": true,
+      "path": "audit"
+    },
+    {
+      "method": "GET",
+      "description": "Review authoritative order, payment, reservation and notification delivery; no financial writes",
+      "toolName": "ADMIN_AUTOMATION_REVIEW",
+      "service": "order-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "id"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "ORDER_VIEW_ALL",
+      "enabled": true,
+      "path": "/internal/ai/orders/automation/{id}"
+    },
+    {
+      "method": "GET",
+      "description": "Get promotion details",
+      "toolName": "PROMOTION_GET",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "id"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PROMOTION_VIEW",
+      "enabled": true,
+      "path": "/internal/ai/promotions/{id}"
+    },
+    {
+      "method": "POST",
+      "description": "Create a DRAFT percentage promotion for one SKU; never activate. Require explicit name and start/end local dates (ISO 8601); do not invent missing values.",
+      "toolName": "PROMOTION_CREATE",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "string",
+          "name": "name"
+        },
+        {
+          "required": true,
+          "type": "string",
+          "name": "startAt"
+        },
+        {
+          "required": true,
+          "type": "integer",
+          "name": "skuId"
+        },
+        {
+          "required": true,
+          "type": "string",
+          "name": "endAt"
+        },
+        {
+          "required": true,
+          "type": "number",
+          "name": "discount"
+        }
+      ],
+      "confirmationRequired": true,
+      "requiredPermission": "PROMOTION_MANAGE",
+      "enabled": true,
+      "path": "/internal/ai/promotions"
+    },
+    {
+      "method": "POST",
+      "description": "Disable a promotion by explicit ID; requires confirmation",
+      "toolName": "PROMOTION_DISABLE",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "id"
+        }
+      ],
+      "confirmationRequired": true,
+      "requiredPermission": "PROMOTION_MANAGE",
+      "enabled": true,
+      "path": "/internal/ai/promotions/{id}/disable"
+    },
+    {
+      "method": "POST",
+      "description": "Cancel my pending order by explicit order number; requires confirmation",
+      "toolName": "ORDER_CANCEL",
+      "service": "order-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "string",
+          "name": "orderNumber"
+        }
+      ],
+      "confirmationRequired": true,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/orders/{number}/cancel"
+    },
+    {
+      "method": "POST",
+      "description": "Stage a category, branch, product, inventory or promotion draft using existing import schemas. toolType is a registered ImportTool name (CATEGORY_BULK_CREATE/UPDATE, BRANCH_BULK_CREATE/UPDATE, PRODUCT_BULK_CREATE/UPDATE, PRODUCT_SKU_BULK_CREATE, INVENTORY_STOCK_IN_BULK, INVENTORY_STOCK_ADJUST_BULK, PROMOTION_BULK_CREATE). valuesJson is a JSON object encoded as a string. No catalog write occurs until the existing validation and independent review/approval workflow completes.",
+      "toolName": "ADMIN_IMPORT_DRAFT",
+      "service": "ai-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "string",
+          "name": "valuesJson"
+        },
+        {
+          "required": true,
+          "type": "string",
+          "name": "toolType"
+        }
+      ],
+      "confirmationRequired": true,
+      "requiredPermission": "IMPORT_UPLOAD",
+      "enabled": true,
+      "path": "/api/ai/imports"
+    },
+    {
+      "method": "POST",
+      "description": "Visual search requires an authenticated image upload; text cannot supply a trusted image",
+      "toolName": "PRODUCT_VISUAL_SEARCH",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "string",
+          "name": "uploadId"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/api/v1/product-scanner/recognize"
+    },
+    {
+      "method": "GET",
+      "description": "Get real product details and selectable SKU variants",
+      "toolName": "PRODUCT_DETAIL",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "id"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PUBLIC",
+      "enabled": true,
+      "path": "/internal/ai/products/{id}"
+    },
+    {
+      "method": "GET",
+      "description": "Get real product details and selectable SKU variants",
+      "toolName": "PRODUCT_VARIANTS",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "id"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PUBLIC",
+      "enabled": true,
+      "path": "/internal/ai/products/{id}"
+    },
+    {
+      "method": "GET",
+      "description": "Get public SKU price and available stock",
+      "toolName": "PRODUCT_STOCK_CHECK",
+      "service": "catalog-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "skuId"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "PUBLIC",
+      "enabled": true,
+      "path": "/internal/ai/skus/{skuId}"
+    },
+    {
+      "method": "GET",
+      "description": "Get the authenticated customer's cart. Use this when the customer wants to order or checkout but has not selected a real delivery address and payment method; the checkout card collects those choices. Never invent address IDs.",
+      "toolName": "CART_GET",
+      "service": "order-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/shopping/cart"
+    },
+    {
+      "method": "POST",
+      "description": "Add a SKU to the owned cart after confirmation",
+      "toolName": "CART_ADD",
+      "service": "order-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "quantity"
+        },
+        {
+          "required": true,
+          "type": "integer",
+          "name": "skuId"
+        }
+      ],
+      "confirmationRequired": true,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/shopping/cart/add"
+    },
+    {
+      "method": "POST",
+      "description": "Set an owned cart item's quantity after confirmation",
+      "toolName": "CART_UPDATE",
+      "service": "order-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "quantity"
+        },
+        {
+          "required": true,
+          "type": "integer",
+          "name": "cartItemId"
+        },
+        {
+          "required": true,
+          "type": "integer",
+          "name": "skuId"
+        }
+      ],
+      "confirmationRequired": true,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/shopping/cart/update"
+    },
+    {
+      "method": "POST",
+      "description": "Remove an owned cart item after confirmation",
+      "toolName": "CART_REMOVE",
+      "service": "order-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "cartItemId"
+        }
+      ],
+      "confirmationRequired": true,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/shopping/cart/remove"
+    },
+    {
+      "method": "GET",
+      "description": "Refresh cart prices and review a real delivery address and payment method before ordering. Requires a known owned address ID; otherwise use CART_GET to open checkout choices.",
+      "toolName": "CHECKOUT_PREVIEW",
+      "service": "order-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "addressId"
+        },
+        {
+          "required": true,
+          "type": "string",
+          "name": "paymentMethod"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/shopping/checkout-preview"
+    },
+    {
+      "method": "POST",
+      "description": "Create an order only from an unexpired owned checkout review; requires explicit confirmation",
+      "toolName": "ORDER_CREATE",
+      "service": "order-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "string",
+          "name": "reviewId"
+        }
+      ],
+      "confirmationRequired": true,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/shopping/orders"
+    },
+    {
+      "method": "GET",
+      "description": "List the authenticated customer's orders",
+      "toolName": "ORDER_LIST",
+      "service": "order-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/orders"
+    },
+    {
+      "method": "GET",
+      "description": "Request the Payment Service's KHQR for an owned order after confirmation; never generate QR from model text",
+      "toolName": "PAYMENT_INITIATE_KHQR",
+      "service": "payment-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "orderId"
+        }
+      ],
+      "confirmationRequired": true,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/api/v1/payments/orders/{orderId}/qr"
+    },
+    {
+      "method": "GET",
+      "description": "Get authoritative payment status for an owned order; never infer payment from a screenshot",
+      "toolName": "PAYMENT_GET_STATUS",
+      "service": "payment-service",
+      "parameters": [
+        {
+          "required": true,
+          "type": "integer",
+          "name": "orderId"
+        }
+      ],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/api/v1/payments/orders/{orderId}/qr"
+    },
+    {
+      "method": "GET",
+      "description": "Read the authenticated customer's return status",
+      "toolName": "RETURN_GET_STATUS",
+      "service": "order-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/internal/ai/returns"
+    },
+    {
+      "method": "GET",
+      "description": "List current customer notifications",
+      "toolName": "NOTIFICATION_LIST",
+      "service": "notification-service",
+      "parameters": [],
+      "confirmationRequired": false,
+      "requiredPermission": "AUTHENTICATED",
+      "enabled": true,
+      "path": "/api/notifications"
+    }
+  ],
+  "customerVerification": "NOT_RUN: customer credentials not configured",
+  "passed": 35,
+  "failed": 0,
+  "certificationComplete": false,
+  "verifiedChatTools": [
+    "ADMIN_AUDIT_LOG",
+    "ADMIN_ORDER_LIST",
+    "ADMIN_PAYMENT_LIST",
+    "ADMIN_PROMOTION_LIST",
+    "ADMIN_REFUNDS",
+    "ADMIN_RETURN_LIST",
+    "ADMIN_SERVICE_STATUS",
+    "ADMIN_TOOL_LIST",
+    "ADMIN_USER_LIST",
+    "CATALOG_METADATA",
+    "INVENTORY_LOW_STOCK",
+    "MY_COMMERCE_OVERVIEW",
+    "MY_NOTIFICATIONS",
+    "MY_ORDERS",
+    "MY_ORDER_STATUS",
+    "MY_PAYMENTS",
+    "MY_PROFILE",
+    "MY_REFUNDS",
+    "MY_RETURNS",
+    "PRODUCT_LIST",
+    "PRODUCT_SEARCH",
+    "READ_BATCH"
+  ],
+  "unverifiedRegisteredTools": [
+    "PRODUCT_GET",
+    "KNOWLEDGE_SEARCH",
+    "SKU_GET",
+    "INVENTORY_GET",
+    "ORDER_GET",
+    "MY_PAYMENT_STATUS",
+    "ADMIN_STOREFRONT_ACCESS",
+    "ADMIN_PROMOTION_SKUS",
+    "ADMIN_ORDER_SUMMARY",
+    "ADMIN_REVENUE_SUMMARY",
+    "ADMIN_AUTOMATION_REVIEW",
+    "PROMOTION_GET",
+    "PROMOTION_CREATE",
+    "PROMOTION_DISABLE",
+    "ORDER_CANCEL",
+    "ADMIN_IMPORT_DRAFT",
+    "PRODUCT_VISUAL_SEARCH",
+    "PRODUCT_DETAIL",
+    "PRODUCT_VARIANTS",
+    "PRODUCT_STOCK_CHECK",
+    "CART_GET",
+    "CART_ADD",
+    "CART_UPDATE",
+    "CART_REMOVE",
+    "CHECKOUT_PREVIEW",
+    "ORDER_CREATE",
+    "ORDER_LIST",
+    "PAYMENT_INITIATE_KHQR",
+    "PAYMENT_GET_STATUS",
+    "RETURN_GET_STATUS",
+    "NOTIFICATION_LIST"
+  ]
+}

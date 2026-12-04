@@ -1,0 +1,28 @@
+{
+  "catalog-db": {
+    "products": 12,
+    "product_skus": 54,
+    "categories": 30,
+    "sub_categories": 10,
+    "brand_logos": 30,
+    "inventories": 54,
+    "promotions": 0
+  },
+  "order-db": {
+    "order_details": 16,
+    "order_items": 26,
+    "tbl_return_request": 0
+  },
+  "payment-db": {
+    "payments": 2
+  },
+  "auth-db": {
+    "tbl_user": 2
+  },
+  "e-shop-notification-db-1": {
+    "notifications": 28
+  },
+  "e-shop-ai-db-1": {
+    "ai_executions": 147
+  }
+}

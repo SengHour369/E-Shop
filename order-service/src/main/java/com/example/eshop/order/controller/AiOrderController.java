@@ -91,16 +91,20 @@ public class AiOrderController {
         return PageRequest.of(0, 20, Sort.by(Sort.Order.desc("orderDate"), Sort.Order.desc("id")));
     }
 
+    public record ItemCard(Long productSkuId, Long quantity, BigDecimal unitPrice, BigDecimal totalPrice) {}
+
     public record OrderCard(
             Long id,
             String orderNumber,
             String status,
             BigDecimal totalAmount,
-            LocalDateTime orderDate) {
+            LocalDateTime orderDate, java.util.List<ItemCard> items) {
+
+        public OrderCard(Long id, String orderNumber, String status, BigDecimal totalAmount, LocalDateTime orderDate) { this(id,orderNumber,status,totalAmount,orderDate,java.util.List.of()); }
 
         static OrderCard from(OrderDetail order) {
             return new OrderCard(order.getId(), order.getOrderNumber(), order.getStatus(),
-                    order.getTotalAmount(), order.getOrderDate());
+                    order.getTotalAmount(), order.getOrderDate(), order.getOrderItems().stream().map(item -> new ItemCard(item.getProductSkuId(),item.getQuantity(),item.getUnitPrice(),item.getTotalPrice())).toList());
         }
     }
 }

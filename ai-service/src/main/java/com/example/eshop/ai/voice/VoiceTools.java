@@ -11,6 +11,13 @@ import java.util.*;
 public class VoiceTools {
 
     public static final Map<String, AiIntent> ALLOWED = Map.ofEntries(
+            Map.entry("get_my_refunds", AiIntent.MY_REFUNDS),
+            Map.entry("read_multiple_sources", AiIntent.READ_BATCH),
+            Map.entry("list_products", AiIntent.PRODUCT_LIST),
+            Map.entry("get_catalog_metadata", AiIntent.CATALOG_METADATA),
+            Map.entry("get_my_profile", AiIntent.MY_PROFILE),
+            Map.entry("get_my_payments", AiIntent.MY_PAYMENTS),
+            Map.entry("get_my_commerce_overview", AiIntent.MY_COMMERCE_OVERVIEW),
             Map.entry("get_shop_guidance", AiIntent.KNOWLEDGE_SEARCH),
             Map.entry("search_products", AiIntent.PRODUCT_SEARCH),
             Map.entry("get_product_details", AiIntent.PRODUCT_DETAIL),
@@ -200,6 +207,10 @@ public class VoiceTools {
 
     // Explicit data minimization: private contacts, addresses, QR payloads, tokens and provider secrets never reach Google.
     private static final Set<String> SAFE = Set.of(
+            "refunds", "refundId", "returnId", "processedAt", "data", "httpStatus", "orders", "payments", "returns", "notifications", "roles", "permissions", "categories", "subcategories", "brands",
+            "verified",
+            "read",
+            "transactionId",
             "answer",
             "sources",
             "title",
@@ -220,6 +231,7 @@ public class VoiceTools {
             "confirmationRequired",
             "type",
             "required",
+            "checkedAt",
             "healthy",
             "outcome",
             "detail",

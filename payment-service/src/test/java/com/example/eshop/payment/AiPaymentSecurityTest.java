@@ -36,7 +36,7 @@ class AiPaymentSecurityTest {
         SecurityContextHolder.getContext().setAuthentication(authentication);
         var repository = mock(PaymentRepository.class);
         var permissions = mock(LivePermissionService.class);
-        var controller = new AiPaymentController(repository, permissions);
+        var controller = new AiPaymentController(repository, permissions, mock(com.example.eshop.payment.repository.PaymentTransactionRepository.class));
         when(repository.findByIdAndUserId(99L, 7L)).thenReturn(Optional.empty());
         assertThatThrownBy(() -> controller.mine(99)).hasMessage("Payment not found");
         verify(repository).findByIdAndUserId(99L, 7L);
@@ -54,7 +54,7 @@ class AiPaymentSecurityTest {
         var repository = mock(PaymentRepository.class);
         var permissions = mock(LivePermissionService.class);
         doThrow(new AccessDeniedException("denied")).when(permissions).require("PAYMENT_VIEW_ALL");
-        assertThatThrownBy(() -> new AiPaymentController(repository, permissions).admin("FAILED", null))
+        assertThatThrownBy(() -> new AiPaymentController(repository, permissions, mock(com.example.eshop.payment.repository.PaymentTransactionRepository.class)).admin("FAILED", null))
                 .isInstanceOf(AccessDeniedException.class);
         verifyNoInteractions(repository);
     }
@@ -64,7 +64,7 @@ class AiPaymentSecurityTest {
         var repository = mock(PaymentRepository.class);
         var permissions = mock(LivePermissionService.class);
         doThrow(new AccessDeniedException("denied")).when(permissions).require("REPORT_VIEW");
-        assertThatThrownBy(() -> new AiPaymentController(repository, permissions)
+        assertThatThrownBy(() -> new AiPaymentController(repository, permissions, mock(com.example.eshop.payment.repository.PaymentTransactionRepository.class))
                 .revenue(java.time.LocalDate.of(2026, 10, 9)))
                 .isInstanceOf(AccessDeniedException.class);
         verifyNoInteractions(repository);

@@ -34,6 +34,8 @@ public class SecurityConfig {
     public static final String[] PUBLIC_PATHS = {
             "/api/v1/category-icons/seed/**",
             "/api/v1/brand-logos/seed/**",
+            "/internal/ai/catalog/products",
+            "/internal/ai/catalog/metadata",
             "/internal/ai/products",
             "/internal/ai/products/*",
             "/internal/ai/skus/*",

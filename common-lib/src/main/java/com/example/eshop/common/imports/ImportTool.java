@@ -8,7 +8,7 @@ import java.util.*;
 public enum ImportTool {
     CATEGORY_BULK_UPDATE("CATEGORY_UPDATE",true,true,"id:id! expectedVersion:zero! name:text! description:text status:boolean!"),
     BRANCH_BULK_UPDATE("BRANCH_UPDATE",true,true,"id:id! expectedVersion:zero! name:text! address:text"),
-    PRODUCT_BULK_UPDATE("PRODUCT_UPDATE",true,true,"id:id! expectedVersion:zero! name:text! subCategoryId:id! description:text isActive:boolean! skus:json imageIds:text imageChecksums:text"),
+    PRODUCT_BULK_UPDATE("PRODUCT_UPDATE",true,true,"id:id! expectedVersion:zero! name:text! subCategoryId:id categoryId:id brandLogoId:id description:text isActive:boolean! skus:json imageIds:text imageChecksums:text"),
     CATEGORY_BULK_CREATE(
             "CATEGORY_CREATE",
             false,
@@ -25,7 +25,7 @@ public enum ImportTool {
             "PRODUCT_CREATE",
             true,
             true,
-            "name:text! subCategoryId:id! description:text "
+            "name:text! subCategoryId:id categoryId:id brandLogoId:id description:text "
                     + "isActive:boolean! imageIds:text imageChecksums:text skus:json"
     ),
     PRODUCT_SKU_BULK_CREATE(
@@ -115,6 +115,12 @@ public enum ImportTool {
             return List.of("INVALID_ROW");
         }
 
+        if (this == PRODUCT_BULK_CREATE || this == PRODUCT_BULK_UPDATE) {
+            boolean pair = !values.getOrDefault("categoryId", "").isBlank() || !values.getOrDefault("brandLogoId", "").isBlank();
+            if (pair && (values.getOrDefault("categoryId", "").isBlank() || values.getOrDefault("brandLogoId", "").isBlank())) errors.add("CATEGORY_AND_BRAND_REQUIRED");
+            if (!pair && values.getOrDefault("subCategoryId", "").isBlank()) errors.add("REQUIRED: subCategoryId");
+            if (pair && !values.getOrDefault("subCategoryId", "").isBlank()) errors.add("AMBIGUOUS_PRODUCT_CATEGORY");
+        }
         for (String key : values.keySet()) {
             if (!schema.containsKey(key)) {
                 errors.add("UNKNOWN_FIELD: " + key);

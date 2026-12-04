@@ -76,6 +76,9 @@ services:
       retries: 6
       start_period: 15s
     restart: unless-stopped
+  admin-service:
+    environment:
+      AI_INFERENCE_URL: http://ai-inference:8000
   ai-service:
     build:
       context: .

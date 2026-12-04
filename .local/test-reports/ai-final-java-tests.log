@@ -1,0 +1,177 @@
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+21:19:17.553 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 8.0.2.Final
+21:19:20.852 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.eshop.ai.AiOrchestrationTest]: AiOrchestrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:19:21.007 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.eshop.ai.AiServiceApplication for test class com.example.eshop.ai.AiOrchestrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-10-25 21:19:21.605+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] c.e.eshop.ai.AiOrchestrationTest - Starting AiOrchestrationTest using Java 17.0.20.1 with PID 31703 (started by senghour in /home/senghour/Desktop/E-Shop/ai-service)
+2026-10-25 21:19:21.607+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] c.e.eshop.ai.AiOrchestrationTest - No active profile set, falling back to 1 default profile: "default"
+2026-10-25 21:19:22.440+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-10-25 21:19:22.440+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-25 21:19:22.523+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 73 ms. Found 24 JPA repository interfaces.
+2026-10-25 21:19:23.312+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.cloud.context.scope.GenericScope - BeanFactory id=96d7c79b-6149-333e-8cba-e7c70c60546e
+2026-10-25 21:19:24.014+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-10-25 21:19:24.073+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-10-25 21:19:24.107+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-10-25 21:19:24.227+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-10-25 21:19:24.260+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-10-25 21:19:24.440+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:ai user=SA
+2026-10-25 21:19:24.441+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-10-25 21:19:24.503+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-10-25 21:19:25.560+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-10-25 21:19:25.633+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-25 21:19:26.450+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-10-25 21:19:28.864+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.c.o.FeignClientFactoryBean - For 'catalog-service' URL not provided. Will try picking an instance via load-balancing.
+2026-10-25 21:19:28.947+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.c.o.FeignClientFactoryBean - For 'admin-service' URL not provided. Will try picking an instance via load-balancing.
+2026-10-25 21:19:31.059+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.c.o.FeignClientFactoryBean - For 'auth-service' URL not provided. Will try picking an instance via load-balancing.
+2026-10-25 21:19:31.182+07:00 WARN  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 18e366bc-defa-46d4-8e8f-f1d20e70f507
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-10-25 21:19:31.188+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-10-25 21:19:31.587+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.b.a.e.web.EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+2026-10-25 21:19:32.324+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-10-25 21:19:32.324+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-10-25 21:19:32.327+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 3 ms
+2026-10-25 21:19:32.372+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestTemplate.
+2026-10-25 21:19:32.406+07:00 WARN  service=ai-service requestId= traceId= spanId= eventId= [main] o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-10-25 21:19:32.547+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.a.k.c.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-ai-workflow-triggers-v1-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = ai-workflow-triggers-v1
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 65536
+	max.poll.interval.ms = 300000
+	max.poll.records = 20
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-10-25 21:19:32.592+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-10-25 21:19:32.712+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-10-25 21:19:32.712+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-10-25 21:19:32.712+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1792937972711
+2026-10-25 21:19:32.722+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] o.a.k.c.c.i.ClassicKafkaConsumer - [Consumer clientId=consumer-ai-workflow-triggers-v1-1, groupId=ai-workflow-triggers-v1] Subscribed to topic(s): commerce.orders.v1, commerce.payments.v1
+2026-10-25 21:19:32.751+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] c.e.eshop.ai.AiOrchestrationTest - Started AiOrchestrationTest in 11.498 seconds (process running for 17.277)
+2026-10-25 21:19:32.769+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] c.e.e.common.redis.RedisStartupCheck - Redis is reachable for ai-service
+2026-10-25 21:19:33.106+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-ai-workflow-triggers-v1-1, groupId=ai-workflow-triggers-v1] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+2026-10-25 21:19:33.107+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-ai-workflow-triggers-v1-1, groupId=ai-workflow-triggers-v1] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-10-25 21:19:33.109+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-ai-workflow-triggers-v1-1, groupId=ai-workflow-triggers-v1] (Re-)joining group
+2026-10-25 21:19:33.124+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-ai-workflow-triggers-v1-1, groupId=ai-workflow-triggers-v1] Request joining group due to: need to re-join with the given member-id: consumer-ai-workflow-triggers-v1-1-242b4e9c-5787-4f87-9870-6194e412a2cf
+2026-10-25 21:19:33.124+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-ai-workflow-triggers-v1-1, groupId=ai-workflow-triggers-v1] (Re-)joining group
+2026-10-25 21:19:34.229+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-ai-workflow-triggers-v1-1, groupId=ai-workflow-triggers-v1] Successfully joined group with generation Generation{generationId=46, memberId='consumer-ai-workflow-triggers-v1-1-242b4e9c-5787-4f87-9870-6194e412a2cf', protocol='range'}
+2026-10-25 21:19:34.240+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-ai-workflow-triggers-v1-1, groupId=ai-workflow-triggers-v1] Successfully synced group in generation Generation{generationId=46, memberId='consumer-ai-workflow-triggers-v1-1-242b4e9c-5787-4f87-9870-6194e412a2cf', protocol='range'}
+2026-10-25 21:19:34.243+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-ai-workflow-triggers-v1-1, groupId=ai-workflow-triggers-v1] Notifying assignor about the new Assignment(partitions=[commerce.orders.v1-0, commerce.orders.v1-1, commerce.payments.v1-0, commerce.payments.v1-1])
+2026-10-25 21:19:34.246+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-ai-workflow-triggers-v1-1, groupId=ai-workflow-triggers-v1] Adding newly assigned partitions: commerce.orders.v1-0, commerce.orders.v1-1, commerce.payments.v1-0, commerce.payments.v1-1
+2026-10-25 21:19:34.255+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils - Setting offset for partition commerce.orders.v1-1 to the committed offset FetchPosition{offset=7, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=86}}
+2026-10-25 21:19:34.255+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils - Setting offset for partition commerce.orders.v1-0 to the committed offset FetchPosition{offset=3, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=86}}
+2026-10-25 21:19:34.256+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils - Setting offset for partition commerce.payments.v1-0 to the committed offset FetchPosition{offset=1, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=86}}
+2026-10-25 21:19:34.256+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils - Setting offset for partition commerce.payments.v1-1 to the committed offset FetchPosition{offset=3, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=86}}
+2026-10-25 21:19:34.257+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer - ai-workflow-triggers-v1: partitions assigned: [commerce.orders.v1-0, commerce.orders.v1-1, commerce.payments.v1-0, commerce.payments.v1-1]
+2026-10-25 21:19:35.051+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] c.e.eshop.ai.service.AiToolExecutor - AI read batch tool=PRODUCT_LIST service=catalog-service status=SUCCESS
+2026-10-25 21:19:35.052+07:00 INFO  service=ai-service requestId= traceId= spanId= eventId= [main] c.e.eshop.ai.service.AiToolExecutor - AI read batch tool=MY_ORDERS service=order-service status=SUCCESS

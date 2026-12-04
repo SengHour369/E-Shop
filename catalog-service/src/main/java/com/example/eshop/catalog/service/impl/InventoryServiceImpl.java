@@ -174,7 +174,7 @@ public class InventoryServiceImpl implements InventoryService {
                 .previousQuantity(oldQty)
                 .newQuantity(newQty)
                 .movementType("ADJUSTMENT")
-                .remark("Adjusted quantity to " + newQty)
+                .remark(request.getAdjustmentReference() == null ? "Adjusted quantity to " + newQty : (request.getAdjustmentReference() + ": " + request.getAdjustmentReason()).substring(0, Math.min(255, (request.getAdjustmentReference() + ": " + request.getAdjustmentReason()).length())))
                 .performedBy(currentUsername())
                 .warehouseLocation(inventory.getWarehouseLocation())
                 .build();

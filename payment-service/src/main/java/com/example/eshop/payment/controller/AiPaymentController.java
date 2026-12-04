@@ -27,6 +27,14 @@ public class AiPaymentController {
 
     private final PaymentRepository payments;
     private final LivePermissionService permissions;
+    private final com.example.eshop.payment.repository.PaymentTransactionRepository transactions;
+
+    @GetMapping("/mine")
+    public List<PaymentCard> history() {
+        permissions.current();
+        return payments.findByUserId(CurrentActor.userId(), PageRequest.of(0, 20, Sort.by(Sort.Order.desc("paymentDate"), Sort.Order.desc("id"))))
+                .stream().filter(p -> !Boolean.TRUE.equals(p.getDeleted())).map(this::card).toList();
+    }
 
     @GetMapping("/revenue")
     public List<com.example.eshop.payment.dto.response.AiRevenueSummary> revenue(
@@ -41,7 +49,7 @@ public class AiPaymentController {
         permissions.current();
         return payments.findByIdAndUserId(id, CurrentActor.userId())
                 .filter(payment -> !Boolean.TRUE.equals(payment.getDeleted()))
-                .map(PaymentCard::from)
+                .map(this::card)
                 .orElseThrow(() -> new ResourceNotFoundException("Payment not found"));
     }
 
@@ -53,8 +61,19 @@ public class AiPaymentController {
         return payments.findVisibleForAssistant(status, date == null ? null : date.atStartOfDay(),
                         date == null ? null : date.plusDays(1).atStartOfDay(), page)
                 .stream()
-                .map(PaymentCard::from)
+                .map(this::card)
                 .toList();
+    }
+
+    private PaymentCard card(Payment payment) {
+        boolean verified = transactions.findByOrder(payment.getOrderId()).stream().anyMatch(t ->
+                java.util.Objects.equals(t.getCustomer(),payment.getUserId())
+                        && t.getStatus() == com.example.eshop.payment.enumeration.TransactionStatus.SUCCESS
+                        && t.getVerifiedAt() != null && t.getProviderHash() != null
+                        && t.getProviderHash().matches("[a-fA-F0-9]{64}")
+                        && t.getAmount() != null && payment.getAmount() != null && t.getAmount().compareTo(payment.getAmount()) == 0
+                        && java.util.Objects.equals(t.getCurrency(),payment.getCurrency()));
+        return PaymentCard.from(payment, verified);
     }
 
     /** Excludes provider payloads, transaction credentials, QR codes and payment URLs. */
@@ -64,11 +83,15 @@ public class AiPaymentController {
             String status,
             BigDecimal amount,
             String currency,
-            LocalDateTime paymentDate) {
+            LocalDateTime paymentDate, String paymentMethod, String transactionId, boolean verified) {
 
-        static PaymentCard from(Payment payment) {
+        public PaymentCard(Long id,Long orderId,String status,BigDecimal amount,String currency,LocalDateTime paymentDate,String paymentMethod,String transactionId) { this(id,orderId,status,amount,currency,paymentDate,paymentMethod,transactionId,false); }
+
+        public PaymentCard(Long id,Long orderId,String status,BigDecimal amount,String currency,LocalDateTime paymentDate) { this(id,orderId,status,amount,currency,paymentDate,null,null); }
+
+        static PaymentCard from(Payment payment, boolean verified) {
             return new PaymentCard(payment.getId(), payment.getOrderId(), payment.getStatus(),
-                    payment.getAmount(), payment.getCurrency(), payment.getPaymentDate());
+                    payment.getAmount(), payment.getCurrency(), payment.getPaymentDate(),payment.getPaymentMethod(),payment.getTransactionId(),verified);
         }
     }
 }

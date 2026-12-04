@@ -7,7 +7,7 @@ import java.util.List;
 public final class AiTrainingSeedData {
     public static final String DATASET_CODE = "eshop-bootstrap-10000-v1";
     public static final int SIZE = 100_000;
-    public static final int MAX_SIZE = 10_000_000;
+    public static final int MAX_SIZE = 100_000_000;
     public static final String GENERATOR_VERSION = "eshop-bilingual-context-v2";
     public record Example(String language, String prompt, String response, String split) {}
     private record Pair(String en, String km) {}
@@ -278,7 +278,7 @@ public final class AiTrainingSeedData {
     );
 
     // The first context is empty so all original 100,000 rows remain byte-for-byte stable.
-    // These are synthetic context combinations, not ten million independent facts.
+    // These are synthetic context combinations, not independent facts.
     private static final List<Pair> CONTEXTS = List.of(
         new Pair("", ""),
         new Pair("I have not signed in yet.", "ខ្ញុំមិនទាន់បានចូលគណនីទេ។"),
@@ -304,10 +304,25 @@ public final class AiTrainingSeedData {
         new Pair("Please respect account permissions throughout.", "សូមគោរពសិទ្ធិគណនីគ្រប់ជំហាន។")
     );
 
+    // Preserve the original first ten million records when increasing export capacity.
+    private static final List<Pair> REQUEST_CONTEXTS = List.of(
+        new Pair("", ""),
+        new Pair("I am using the shop website.", "ខ្ញុំកំពុងប្រើគេហទំព័រហាង។"),
+        new Pair("I am using the shop on my phone.", "ខ្ញុំកំពុងប្រើហាងតាមទូរស័ព្ទ។"),
+        new Pair("I am asking through the shop chatbot.", "ខ្ញុំកំពុងសួរតាម chatbot របស់ហាង។"),
+        new Pair("I am asking through the shop voice assistant.", "ខ្ញុំកំពុងសួរតាមជំនួយការសំឡេងរបស់ហាង។"),
+        new Pair("I returned to the shop after closing the page.", "ខ្ញុំបានត្រឡប់មកហាងវិញបន្ទាប់ពីបិទទំព័រ។"),
+        new Pair("I refreshed the shop page before asking.", "ខ្ញុំបានផ្ទុកទំព័រហាងឡើងវិញមុនសួរ។"),
+        new Pair("I opened the shop in a new browser tab.", "ខ្ញុំបានបើកហាងក្នុងផ្ទាំងកម្មវិធីរុករកថ្មី។"),
+        new Pair("I am checking the shop from my tablet.", "ខ្ញុំកំពុងពិនិត្យហាងតាមថេប្លេត។"),
+        new Pair("I am checking the shop from my computer.", "ខ្ញុំកំពុងពិនិត្យហាងតាមកុំព្យូទ័រ។")
+    );
+
     /** Random access allows restart from a committed offset without replaying earlier rows. */
     public static Example exampleAt(int index) {
         if (index < 0 || index >= MAX_SIZE) throw new IndexOutOfBoundsException(index);
-        int contextIndex = index / SIZE;
+        int contextIndex = (index / SIZE) % (CONTEXTS.size() * CONCERNS.size());
+        var request = REQUEST_CONTEXTS.get(index / (SIZE * CONTEXTS.size() * CONCERNS.size()));
         int base = index % SIZE;
         boolean khmer = base % 2 == 1;
         int styleIndex = (base / 2) % STYLES.size();
@@ -325,6 +340,8 @@ public final class AiTrainingSeedData {
         String suffix = khmer ? concern.km() : concern.en();
         if (!prefix.isEmpty()) prompt = prefix + "\n" + prompt;
         if (!suffix.isEmpty()) prompt += "\n" + suffix;
+        String requestPrefix = khmer ? request.km() : request.en();
+        if (!requestPrefix.isEmpty()) prompt = requestPrefix + "\n" + prompt;
         return new Example(khmer ? "km" : "en", prompt, khmer ? topic.answerKm() : topic.answerEn(), split);
     }
 
@@ -333,6 +350,16 @@ public final class AiTrainingSeedData {
             throw new IllegalArgumentException("Invalid seed batch range (maximum batch 10,000)");
         var rows = new ArrayList<Example>(count);
         for (int index = offset; index < offset + count; index++) rows.add(exampleAt(index));
+        return List.copyOf(rows);
+    }
+
+    /** One wording per product/topic/language; all expanded rows share these answers. */
+    public static List<Example> referenceExamples() {
+        var rows = new ArrayList<Example>();
+        for (int index=0; index<SIZE; index+=2*STYLES.size()) {
+            rows.add(exampleAt(index));
+            rows.add(exampleAt(index+1));
+        }
         return List.copyOf(rows);
     }
 

@@ -26,22 +26,48 @@ public class AppConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         // Service identities are authorized by their internal security chains and method security.
         registry.addInterceptor(apiPermissionInterceptor)
-                .excludePathPatterns("/internal/workflow-authorization/**", "/api/v1/user/workflow-grants", "/api/v1/user/workflow-grants/**", "/internal/commerce/**", "/internal/notifications/**", "/internal/authorization/me", "/internal/authorization/api-access", "/internal/authorization/users/*/active", "/api/v1/user/access", "/api/v1/user/me/profile",
-                        "/internal/ai/users", "/internal/authorization/import-reviewers/**");
+                .excludePathPatterns(
+                        "/actuator/health",
+                        "/actuator/info",
+                        "/internal/workflow-authorization/**",
+                        "/api/v1/user/workflow-grants",
+                        "/api/v1/user/workflow-grants/**",
+                        "/internal/commerce/**",
+                        "/internal/notifications/**",
+                        "/internal/authorization/me",
+                        "/internal/authorization/api-access",
+                        "/internal/authorization/users/*/active",
+                        "/api/v1/user/access",
+                        "/api/v1/user/me/profile",
+                        "/internal/ai/users",
+                        "/internal/ai/profile",
+                        "/internal/authorization/import-reviewers/**"
+                );
     }
 
     @Bean
     public ObjectMapper objectMapper() {
         ObjectMapper objectMapper = new ObjectMapper();
-        objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-        objectMapper.disable(DeserializationFeature.FAIL_ON_IGNORED_PROPERTIES);
+        objectMapper.configure(
+                DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES,
+                false
+        );
+        objectMapper.disable(
+                DeserializationFeature.FAIL_ON_IGNORED_PROPERTIES
+        );
         objectMapper.registerModule(new JavaTimeModule());
-        objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        objectMapper.disable(
+                SerializationFeature.WRITE_DATES_AS_TIMESTAMPS
+        );
         return objectMapper;
     }
+
     @Bean
-    public MappingJackson2HttpMessageConverter mappingJackson2HttpMessageConverter(ObjectMapper objectMapper) {
-        MappingJackson2HttpMessageConverter converter = new MappingJackson2HttpMessageConverter(objectMapper);
+    public MappingJackson2HttpMessageConverter mappingJackson2HttpMessageConverter(
+            ObjectMapper objectMapper
+    ) {
+        MappingJackson2HttpMessageConverter converter =
+                new MappingJackson2HttpMessageConverter(objectMapper);
         converter.setSupportedMediaTypes(List.of(
                 MediaType.APPLICATION_JSON,
                 MediaType.APPLICATION_OCTET_STREAM,

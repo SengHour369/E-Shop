@@ -48,6 +48,6 @@ def extract_product_search(message: str) -> dict | None:
     # Anything more complex is left to the structured provider, then server validation.
     if not query or len(query) > 120 or not re.fullmatch(r"[\w\s\-\u1780-\u17ff]+", query):
         return None
-    if any(word in query.lower().split() for word in ("my", "order", "orders", "notifications", "ignore", "delete", "cancel")):
+    if any(word in query.lower().split() for word in ("my", "order", "orders", "notifications", "notification", "users", "user", "services", "microservices", "health", "tools", "categories", "brands", "payments", "payment", "returns", "refunds", "promotions", "permissions", "ignore", "delete", "cancel")):
         return None
     return {"query": query, **filters}

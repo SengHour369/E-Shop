@@ -25,7 +25,7 @@ public class GuestCatalogAccessFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         var auth = SecurityContextHolder.getContext().getAuthentication();
         boolean signedIn = auth != null && auth.isAuthenticated();
-        boolean catalog = path.startsWith("/api/v1/products/")
+        boolean catalog = path.startsWith("/internal/ai/catalog/") || path.startsWith("/api/v1/products/")
                 || path.startsWith("/api/v1/categories/")
                 || path.startsWith("/api/v1/subcategories/")
                 || path.startsWith("/api/v1/promotions/");

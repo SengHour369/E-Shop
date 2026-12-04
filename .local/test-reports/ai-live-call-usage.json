@@ -1,0 +1,9 @@
+{
+  "reservedToday": 1,
+  "remainingToday": 0,
+  "timezone": "Asia/Phnom_Penh",
+  "dailyLimit": 5,
+  "retryAfterSeconds": 0,
+  "maxDurationSeconds": 300,
+  "usedToday": 4
+}

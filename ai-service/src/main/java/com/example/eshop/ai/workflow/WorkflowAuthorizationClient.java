@@ -9,7 +9,12 @@ public interface WorkflowAuthorizationClient {
  record Create(UUID versionId,Instant expiresAt){}
  record Exchange(UUID grantId,UUID versionId){}
  record Credential(long ownerId,String username,String accessToken){}
- @PostMapping("/api/v1/user/workflow-grants") Grant create(@RequestHeader("Authorization")String bearer,@RequestBody Create body);
- @DeleteMapping("/api/v1/user/workflow-grants/{id}") void revoke(@RequestHeader("Authorization")String bearer,@PathVariable("id")UUID id);
- @PostMapping("/internal/workflow-authorization/token") Credential exchange(@RequestHeader("Authorization")String service,@RequestBody Exchange body);
+ @PostMapping("/api/v1/user/workflow-grants")
+ Grant create(@RequestHeader("Authorization")
+                                                           String bearer,@RequestBody Create body);
+ @DeleteMapping("/api/v1/user/workflow-grants/{id}")
+ void revoke(@RequestHeader("Authorization")
+                                                                 String bearer,@PathVariable("id")UUID id);
+ @PostMapping("/internal/workflow-authorization/token")
+ Credential exchange(@RequestHeader("Authorization")String service,@RequestBody Exchange body);
 }

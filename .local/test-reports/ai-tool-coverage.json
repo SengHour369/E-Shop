@@ -1,0 +1,320 @@
+[
+  {
+    "tool": "MY_REFUNDS",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ADMIN_REFUNDS",
+    "service": "order-service",
+    "permission": "RETURN_VIEW_ALL",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "READ_BATCH",
+    "service": "ai-service",
+    "permission": "PUBLIC",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "PRODUCT_LIST",
+    "service": "catalog-service",
+    "permission": "PUBLIC",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "CATALOG_METADATA",
+    "service": "catalog-service",
+    "permission": "PUBLIC",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "MY_PROFILE",
+    "service": "auth-service",
+    "permission": "AUTHENTICATED",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "MY_PAYMENTS",
+    "service": "payment-service",
+    "permission": "AUTHENTICATED",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "MY_COMMERCE_OVERVIEW",
+    "service": "ai-service",
+    "permission": "AUTHENTICATED",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "PRODUCT_GET",
+    "service": "catalog-service",
+    "permission": "PUBLIC",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "KNOWLEDGE_SEARCH",
+    "service": "ai-service",
+    "permission": "PUBLIC",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "PRODUCT_SEARCH",
+    "service": "catalog-service",
+    "permission": "PUBLIC",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "SKU_GET",
+    "service": "catalog-service",
+    "permission": "PUBLIC",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "INVENTORY_GET",
+    "service": "catalog-service",
+    "permission": "INVENTORY_VIEW",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "INVENTORY_LOW_STOCK",
+    "service": "catalog-service",
+    "permission": "INVENTORY_VIEW",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ORDER_GET",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "MY_ORDERS",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "MY_ORDER_STATUS",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "MY_PAYMENT_STATUS",
+    "service": "payment-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "MY_RETURNS",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "MY_NOTIFICATIONS",
+    "service": "notification-service",
+    "permission": "AUTHENTICATED",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ADMIN_TOOL_LIST",
+    "service": "ai-service",
+    "permission": "ADMINISTRATOR",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ADMIN_SERVICE_STATUS",
+    "service": "admin-service",
+    "permission": "ADMINISTRATOR",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ADMIN_STOREFRONT_ACCESS",
+    "service": "admin-service",
+    "permission": "STOREFRONT_ACCESS_VIEW",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "ADMIN_PROMOTION_LIST",
+    "service": "catalog-service",
+    "permission": "PROMOTION_VIEW",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ADMIN_PROMOTION_SKUS",
+    "service": "catalog-service",
+    "permission": "PROMOTION_VIEW",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "ADMIN_ORDER_LIST",
+    "service": "order-service",
+    "permission": "ORDER_VIEW_ALL",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ADMIN_PAYMENT_LIST",
+    "service": "payment-service",
+    "permission": "PAYMENT_VIEW_ALL",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ADMIN_RETURN_LIST",
+    "service": "order-service",
+    "permission": "RETURN_VIEW_ALL",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ADMIN_ORDER_SUMMARY",
+    "service": "order-service",
+    "permission": "REPORT_VIEW",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "ADMIN_USER_LIST",
+    "service": "auth-service",
+    "permission": "USER_VIEW",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ADMIN_REVENUE_SUMMARY",
+    "service": "payment-service",
+    "permission": "REPORT_VIEW",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "ADMIN_AUDIT_LOG",
+    "service": "ai-service",
+    "permission": "AUDIT_VIEW",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "ADMIN_AUTOMATION_REVIEW",
+    "service": "order-service",
+    "permission": "ORDER_VIEW_ALL",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "PROMOTION_GET",
+    "service": "catalog-service",
+    "permission": "PROMOTION_VIEW",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "PROMOTION_CREATE",
+    "service": "catalog-service",
+    "permission": "PROMOTION_MANAGE",
+    "verification": "NOT_EXECUTED_CONFIRMATION_PROTECTED"
+  },
+  {
+    "tool": "PROMOTION_DISABLE",
+    "service": "catalog-service",
+    "permission": "PROMOTION_MANAGE",
+    "verification": "NOT_EXECUTED_CONFIRMATION_PROTECTED"
+  },
+  {
+    "tool": "ORDER_CANCEL",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_EXECUTED_CONFIRMATION_PROTECTED"
+  },
+  {
+    "tool": "ADMIN_IMPORT_DRAFT",
+    "service": "ai-service",
+    "permission": "IMPORT_UPLOAD",
+    "verification": "NOT_EXECUTED_CONFIRMATION_PROTECTED"
+  },
+  {
+    "tool": "PRODUCT_VISUAL_SEARCH",
+    "service": "catalog-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "PRODUCT_DETAIL",
+    "service": "catalog-service",
+    "permission": "PUBLIC",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "PRODUCT_VARIANTS",
+    "service": "catalog-service",
+    "permission": "PUBLIC",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "PRODUCT_STOCK_CHECK",
+    "service": "catalog-service",
+    "permission": "PUBLIC",
+    "verification": "VERIFIED_LIVE_TOOL"
+  },
+  {
+    "tool": "CART_GET",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "CART_ADD",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_EXECUTED_CONFIRMATION_PROTECTED"
+  },
+  {
+    "tool": "CART_UPDATE",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_EXECUTED_CONFIRMATION_PROTECTED"
+  },
+  {
+    "tool": "CART_REMOVE",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_EXECUTED_CONFIRMATION_PROTECTED"
+  },
+  {
+    "tool": "CHECKOUT_PREVIEW",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "ORDER_CREATE",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_EXECUTED_CONFIRMATION_PROTECTED"
+  },
+  {
+    "tool": "ORDER_LIST",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "PAYMENT_INITIATE_KHQR",
+    "service": "payment-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_EXECUTED_CONFIRMATION_PROTECTED"
+  },
+  {
+    "tool": "PAYMENT_GET_STATUS",
+    "service": "payment-service",
+    "permission": "AUTHENTICATED",
+    "verification": "VERIFIED_LIVE_CHAT"
+  },
+  {
+    "tool": "RETURN_GET_STATUS",
+    "service": "order-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  },
+  {
+    "tool": "NOTIFICATION_LIST",
+    "service": "notification-service",
+    "permission": "AUTHENTICATED",
+    "verification": "NOT_SEPARATELY_EXERCISED"
+  }
+]

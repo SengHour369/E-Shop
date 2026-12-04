@@ -33,6 +33,7 @@ public class SubCategoryController extends BaseController {
             @RequestParam String name,
             @RequestParam Long categoryId,
             @RequestParam String description,
+            @RequestParam(required = false) Boolean status,
             @RequestParam(required = false) Long logoId,
             @RequestParam(required = false) MultipartFile image
     ) throws Exception {
@@ -41,6 +42,7 @@ public class SubCategoryController extends BaseController {
         request.setCategoryId(categoryId);
         request.setDescription(description);
         request.setLogoId(logoId);
+        request.setStatus(status);
         ResponseErrorTemplate response = subCategoryService.createSubCategory(
                 request,
                 image
@@ -54,6 +56,7 @@ public class SubCategoryController extends BaseController {
             @RequestParam String name,
             @RequestParam Long categoryId,
             @RequestParam String description,
+            @RequestParam(required = false) Boolean status,
             @RequestParam(required = false) Long logoId,
             @RequestParam(required = false) MultipartFile file
     ) {
@@ -62,6 +65,7 @@ public class SubCategoryController extends BaseController {
         request.setName(name);
         request.setDescription(description);
         request.setLogoId(logoId);
+        request.setStatus(status);
         ResponseErrorTemplate response = subCategoryService.updateSubCategory(
                 id,
                 request,

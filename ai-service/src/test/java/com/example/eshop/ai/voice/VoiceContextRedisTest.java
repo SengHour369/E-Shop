@@ -35,6 +35,14 @@ class VoiceContextRedisTest {
   remember(AiIntent.ADMIN_ORDER_LIST,"[{\"id\":11,\"phone\":\"private\"}]");
   var refs=state.references(conversation);assertThat(refs.path("lastReadTool").asText()).isEqualTo("ADMIN_ORDER_LIST");assertThat(refs.toString()).doesNotContain("private","phone");
  }
+ @Test void browsedProductsEstablishVerifiedReferencesForNextTurn()throws Exception{
+  remember(AiIntent.PRODUCT_LIST,"{\"content\":[{\"id\":11},{\"id\":22}],\"page\":2}");
+  var refs=state.references(conversation);
+  assertThat(refs.path("lastReadTool").asText()).isEqualTo("PRODUCT_LIST");
+  assertThat(refs.path("lastProductPage").asInt()).isEqualTo(2);
+  state.displayedProducts(conversation,List.of(22L,11L));
+  assertThat(state.references(conversation).path("productIdsInDisplayOrder").get(0).asLong()).isEqualTo(22);
+ }
  @Test void emptySearchRetainsArrayTypeAndExpiredVoiceIsInactive()throws Exception{
   remember(AiIntent.PRODUCT_SEARCH,"[]");state.voice(conversation,UUID.randomUUID(),"en",Instant.now().minusSeconds(1),true);
   assertThat(state.references(conversation).path("productIdsInDisplayOrder").isArray()).isTrue();assertThat(state.references(conversation).path("voiceCallActive").asBoolean()).isFalse();

@@ -48,7 +48,8 @@ public class SecurityConfig {
                         .hasAnyAuthority("ADMIN", "AUDIT_READ")
                         .requestMatchers(
                                 "/api/v1/admin/session",
-                                "/api/v1/admin/monitor"
+                                "/api/v1/admin/monitor",
+                                "/api/v1/admin/monitor/**"
                         )
                         .hasAnyAuthority("ADMIN", "MANAGER")
                         .anyRequest().authenticated()

@@ -28,6 +28,7 @@ import java.util.*;
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "automation.enabled", havingValue = "true")
 public class PaymentAutomation implements CommerceHandler {
+
     private final com.example.eshop.payment.util.PaymentCodeGenerator paymentCodes;
 
     private final PaymentTransactionRepository transactions;
@@ -43,8 +44,10 @@ public class PaymentAutomation implements CommerceHandler {
 
     @Value("${bakong.app-payment.enabled:false}")
     private boolean appPaymentEnabled;
+
     @Value("${bakong.app-payment.return-origin:}")
     private String appReturnOrigin = "";
+
     @Value("${bakong.app-payment.allowed-link-hosts:}")
     private String appLinkHosts = "";
 
@@ -65,8 +68,16 @@ public class PaymentAutomation implements CommerceHandler {
 
     @jakarta.annotation.PostConstruct
     public void validateMerchantConfiguration() {
-        if (!khqrType.configured(recipient, merchantName, merchantId, acquiringBank)) {
-            throw new IllegalStateException("KHQR account configuration is required; MERCHANT mode also requires registered merchant details");
+        if (!khqrType.configured(
+                recipient,
+                merchantName,
+                merchantId,
+                acquiringBank
+        )) {
+            throw new IllegalStateException(
+                    "KHQR account configuration is required; MERCHANT mode "
+                            + "also requires registered merchant details"
+            );
         }
     }
 
@@ -82,20 +93,53 @@ public class PaymentAutomation implements CommerceHandler {
 
         if (order == null
                 || order.orderId() != event.orderId()
-                || !Objects.equals(order.userId(),event.userId())) {
+                || !Objects.equals(order.userId(), event.userId())) {
             throw new IllegalStateException("Authoritative order mismatch");
         }
 
         var orderTransactions = transactions.findByOrder(order.orderId());
-        if(event.type()==CommerceEvent.Type.ORDER_CREATED && orderTransactions.stream().anyMatch(t->t.getStatus()==TransactionStatus.SUCCESS)) {
-            var paid=orderTransactions.stream().filter(t->t.getStatus()==TransactionStatus.SUCCESS).findFirst().orElseThrow();
-            if(paid.getVerifiedAt()==null||paid.getProviderHash()==null||!paid.getProviderHash().matches("[a-fA-F0-9]{64}")||!Objects.equals(paid.getCustomer(),order.userId())
-                    ||paid.getAmount()==null||paid.getAmount().compareTo(order.amount())!=0||!Objects.equals(paid.getCurrency(),order.currency()))
-                events.review(order.orderId(),"EXISTING_PAYMENT_REQUIRES_REVIEW","An existing successful transaction requires matching provider evidence. Do not request another payment.");
-            else events.emit(CommerceEvent.PAYMENTS,AutomationEvents.event(CommerceEvent.Type.PAYMENT_VERIFIED,
-                    order.orderId(),order.userId(),order.amount(),"BAKONG",paid.getId()));
+
+        if (event.type() == CommerceEvent.Type.ORDER_CREATED
+                && orderTransactions.stream().anyMatch(t ->
+                t.getStatus() == TransactionStatus.SUCCESS)) {
+            var paid = orderTransactions.stream()
+                    .filter(t -> t.getStatus() == TransactionStatus.SUCCESS)
+                    .findFirst()
+                    .orElseThrow();
+
+            if (paid.getVerifiedAt() == null
+                    || paid.getProviderHash() == null
+                    || !paid.getProviderHash().matches("[a-fA-F0-9]{64}")
+                    || !Objects.equals(paid.getCustomer(), order.userId())
+                    || paid.getAmount() == null
+                    || paid.getAmount().compareTo(order.amount()) != 0
+                    || !Objects.equals(
+                    paid.getCurrency(),
+                    order.currency()
+            )) {
+                events.review(
+                        order.orderId(),
+                        "EXISTING_PAYMENT_REQUIRES_REVIEW",
+                        "An existing successful transaction requires matching "
+                                + "provider evidence. Do not request another payment."
+                );
+            } else {
+                events.emit(
+                        CommerceEvent.PAYMENTS,
+                        AutomationEvents.event(
+                                CommerceEvent.Type.PAYMENT_VERIFIED,
+                                order.orderId(),
+                                order.userId(),
+                                order.amount(),
+                                "BAKONG",
+                                paid.getId()
+                        )
+                );
+            }
+
             return;
         }
+
         var existing = orderTransactions
                 .stream()
                 .filter(t -> t.getQrMd5() != null)
@@ -277,7 +321,11 @@ public class PaymentAutomation implements CommerceHandler {
                 );
                 var payment = payments.findByOrderId(locked.getOrder())
                         .orElseGet(Payment::new);
-                if (payment.getCode() == null || payment.getCode().isBlank()) payment.setCode(paymentCodes.generatePaymentCode());
+
+                if (payment.getCode() == null || payment.getCode().isBlank()) {
+                    payment.setCode(paymentCodes.generatePaymentCode());
+                }
+
                 payment.setOrderId(locked.getOrder());
                 payment.setUserId(locked.getCustomer());
                 payment.setAmount(locked.getAmount());
@@ -365,73 +413,166 @@ public class PaymentAutomation implements CommerceHandler {
         var order = orders.get(orderId);
 
         if (order == null
-                || !Objects.equals(order.userId(),CurrentActor.userId())) {
+                || !Objects.equals(order.userId(), CurrentActor.userId())) {
             throw new org.springframework.security.access.AccessDeniedException(
                     "Order unavailable"
             );
         }
 
-        return qrForOrder(orderId,order);
+        return qrForOrder(orderId, order);
     }
 
-    @Transactional(readOnly=true)
-    public Map<String,Object> customerAppQr(long orderId) {
-        var payment=customerQr(orderId);
-        var record=transactions.findById(((Number)payment.get("paymentId")).longValue()).orElseThrow();
+    @Transactional(readOnly = true)
+    public Map<String, Object> customerAppQr(long orderId) {
+        var payment = customerQr(orderId);
+        var record = transactions.findById(
+                ((Number) payment.get("paymentId")).longValue()
+        ).orElseThrow();
+
         try {
-            String qr=record.getQrPayload();
-            String digest=java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("MD5")
-                    .digest(qr.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
-            var decoded=json.valueToTree(kh.gov.nbc.bakong_khqr.BakongKHQR.decode(qr)).path("data");
-            if(!Objects.equals(record.getRecipientAccount(),recipient) || !digest.equals(record.getQrMd5())
-                    || !kh.gov.nbc.bakong_khqr.BakongKHQR.verify(qr).getData().isValid()
-                    || !recipient.equals(decoded.path("bakongAccountID").asText())
-                    || new java.math.BigDecimal(decoded.path("transactionAmount").asText()).compareTo(record.getAmount())!=0
-                    || !"840".equals(decoded.path("transactionCurrency").asText())
-                    || !("ORDER-"+orderId).equals(decoded.path("billNumber").asText())
-                    || khqrType==KhqrType.MERCHANT && !merchantId.equals(decoded.path("merchantId").asText()))
+            String qr = record.getQrPayload();
+            String digest = java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest
+                            .getInstance("MD5")
+                            .digest(
+                                    qr.getBytes(
+                                            java.nio.charset.StandardCharsets.UTF_8
+                                    )
+                            )
+            );
+            var decoded = json.valueToTree(
+                            kh.gov.nbc.bakong_khqr.BakongKHQR.decode(qr)
+                    )
+                    .path("data");
+
+            if (!Objects.equals(record.getRecipientAccount(), recipient)
+                    || !digest.equals(record.getQrMd5())
+                    || !kh.gov.nbc.bakong_khqr.BakongKHQR.verify(qr)
+                    .getData()
+                    .isValid()
+                    || !recipient.equals(
+                    decoded.path("bakongAccountID").asText()
+            )
+                    || new java.math.BigDecimal(
+                    decoded.path("transactionAmount").asText()
+            ).compareTo(record.getAmount()) != 0
+                    || !"840".equals(
+                    decoded.path("transactionCurrency").asText()
+            )
+                    || !("ORDER-" + orderId).equals(
+                    decoded.path("billNumber").asText()
+            )
+                    || khqrType == KhqrType.MERCHANT
+                    && !merchantId.equals(
+                    decoded.path("merchantId").asText()
+            )) {
                 throw new IllegalStateException();
-        } catch(Exception ex) {
-            throw new BusinessLogicException("Payment identity requires reconciliation. Do not pay this code.");
+            }
+        } catch (Exception ex) {
+            throw new BusinessLogicException(
+                    "Payment identity requires reconciliation. "
+                            + "Do not pay this code."
+            );
         }
+
         return payment;
     }
 
-    @Transactional(readOnly=true)
-    public Map<String,Object> guestQr(long orderId) {
-        var order=orders.get(orderId);
-        if(order==null||order.userId()!=null) throw new org.springframework.security.access.AccessDeniedException("Guest order required");
-        return qrForOrder(orderId,order);
+    @Transactional(readOnly = true)
+    public Map<String, Object> guestQr(long orderId) {
+        var order = orders.get(orderId);
+
+        if (order == null || order.userId() != null) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "Guest order required"
+            );
+        }
+
+        return qrForOrder(orderId, order);
     }
-    private Map<String,Object> qrForOrder(long orderId,PaymentOrderSnapshot order) {
+
+    private Map<String, Object> qrForOrder(
+            long orderId,
+            PaymentOrderSnapshot order
+    ) {
         var record = transactions.findByOrder(orderId)
                 .stream()
-                .filter(t -> t.getStatus()==TransactionStatus.SUCCESS || t.getQrMd5()!=null)
-                .sorted(Comparator.comparingInt((PaymentTransaction t)->t.getStatus()==TransactionStatus.SUCCESS?0:1))
+                .filter(t ->
+                        t.getStatus() == TransactionStatus.SUCCESS
+                                || t.getQrMd5() != null
+                )
+                .sorted(Comparator.comparingInt(
+                        (PaymentTransaction t) ->
+                                t.getStatus() == TransactionStatus.SUCCESS
+                                        ? 0
+                                        : 1
+                ))
                 .findFirst()
                 .orElseThrow(() -> new BusinessLogicException(
                         "QR is not ready. Check automation status or retry shortly."
                 ));
-        if(!Objects.equals(record.getCustomer(),order.userId())||record.getAmount()==null
-                ||record.getAmount().compareTo(order.amount())!=0||!Objects.equals(record.getCurrency(),order.currency()))
-            throw new BusinessLogicException("Payment transaction does not match this order. Contact the shop.");
-        boolean verified=record.getStatus()==TransactionStatus.SUCCESS&&record.getVerifiedAt()!=null
-                &&record.getProviderHash()!=null&&record.getProviderHash().matches("[a-fA-F0-9]{64}");
-        var result=new LinkedHashMap<String,Object>();
-        result.put("paymentId",record.getId());result.put("orderId",orderId);result.put("amount",record.getAmount());
-        result.put("currency",record.getCurrency());result.put("status",record.getStatus()==TransactionStatus.SUCCESS&&!verified?"REVIEW_REQUIRED":record.getStatus().name());
-        result.put("qr",record.getQrPayload());result.put("expiresAt",record.getExpiresAt());result.put("provider","BAKONG_KHQR");
-        result.put("bakongAppAvailable", appPaymentEnabled && !appReturnOrigin.isBlank() && !appLinkHosts.isBlank());
-        result.put("paymentVerified",verified);result.put("transactionReference",record.getTransactionNo());result.put("orderStatus",order.status());
-        if(verified){result.put("verifiedAt",record.getVerifiedAt());result.put("paidAmount",record.getAmount());}
+
+        if (!Objects.equals(record.getCustomer(), order.userId())
+                || record.getAmount() == null
+                || record.getAmount().compareTo(order.amount()) != 0
+                || !Objects.equals(record.getCurrency(), order.currency())) {
+            throw new BusinessLogicException(
+                    "Payment transaction does not match this order. "
+                            + "Contact the shop."
+            );
+        }
+
+        boolean verified = record.getStatus() == TransactionStatus.SUCCESS
+                && record.getVerifiedAt() != null
+                && record.getProviderHash() != null
+                && record.getProviderHash().matches("[a-fA-F0-9]{64}");
+        var result = new LinkedHashMap<String, Object>();
+        result.put("paymentId", record.getId());
+        result.put("orderId", orderId);
+        result.put("amount", record.getAmount());
+        result.put("currency", record.getCurrency());
+        result.put(
+                "status",
+                record.getStatus() == TransactionStatus.SUCCESS && !verified
+                        ? "REVIEW_REQUIRED"
+                        : record.getStatus().name()
+        );
+        result.put("qr", record.getQrPayload());
+        result.put("expiresAt", record.getExpiresAt());
+        result.put("provider", "BAKONG_KHQR");
+        result.put(
+                "bakongAppAvailable",
+                appPaymentEnabled
+                        && !appReturnOrigin.isBlank()
+                        && !appLinkHosts.isBlank()
+        );
+        result.put("paymentVerified", verified);
+        result.put("transactionReference", record.getTransactionNo());
+        result.put("orderStatus", order.status());
+
+        if (verified) {
+            result.put("verifiedAt", record.getVerifiedAt());
+            result.put("paidAmount", record.getAmount());
+        }
+
         return result;
     }
 
     @Transactional(readOnly = true)
     public VerifiedPaymentSnapshot snapshotForOrder(long orderId) {
-        var records=transactions.findByOrder(orderId).stream()
-                .filter(p -> p.getStatus()==TransactionStatus.SUCCESS || p.getQrMd5()!=null).toList();
-        if(records.size()!=1)throw new BusinessLogicException("Payment requires reconciliation before cancellation");
+        var records = transactions.findByOrder(orderId).stream()
+                .filter(p ->
+                        p.getStatus() == TransactionStatus.SUCCESS
+                                || p.getQrMd5() != null
+                )
+                .toList();
+
+        if (records.size() != 1) {
+            throw new BusinessLogicException(
+                    "Payment requires reconciliation before cancellation"
+            );
+        }
+
         return snapshot(records.get(0).getId());
     }
 

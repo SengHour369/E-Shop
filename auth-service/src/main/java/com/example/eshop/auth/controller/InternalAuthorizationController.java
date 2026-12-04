@@ -35,9 +35,29 @@ public class InternalAuthorizationController {
                 .orElseThrow(() -> new AccessDeniedException(
                         "Account unavailable"
                 ));
-        if(authentication.getDetails() instanceof java.util.Map<?,?> claims && claims.get("workflowGrantId") instanceof String id){
-            var grant=workflowGrants.findById(java.util.UUID.fromString(id)).filter(g->g.getOwnerId()==actorId&&!g.isRevoked()&&g.getExpiresAt().isAfter(java.time.Instant.now())&&g.getVersionId().toString().equals(claims.get("workflowVersionId"))).orElseThrow(()->new AccessDeniedException("Workflow authorization expired or revoked"));
+
+        if (authentication.getDetails() instanceof java.util.Map<?, ?> claims
+                && claims.get("workflowGrantId") instanceof String id) {
+            var grant = workflowGrants.findById(
+                            java.util.UUID.fromString(id)
+                    )
+                    .filter(g ->
+                            g.getOwnerId() == actorId
+                                    && !g.isRevoked()
+                                    && g.getExpiresAt().isAfter(
+                                    java.time.Instant.now()
+                            )
+                                    && g.getVersionId()
+                                    .toString()
+                                    .equals(claims.get(
+                                            "workflowVersionId"
+                                    ))
+                    )
+                    .orElseThrow(() -> new AccessDeniedException(
+                            "Workflow authorization expired or revoked"
+                    ));
         }
+
         return access.snapshot(user);
     }
 
@@ -62,6 +82,21 @@ public class InternalAuthorizationController {
                                 && !Boolean.TRUE.equals(u.getDeleted())
                 )
                 .isPresent();
+    }
+
+    @GetMapping("/internal/ai/profile")
+    @Transactional(readOnly = true)
+    public Object profile(Authentication authentication) {
+        var snapshot = current(authentication);
+        var user = users.findById(snapshot.userId()).orElseThrow();
+        return java.util.Map.of(
+                "id", user.getId(),
+                "username", user.getUsername(),
+                "roles", user.getRoles().stream()
+                        .map(role -> role.getName())
+                        .toList(),
+                "permissions", snapshot.permissions()
+        );
     }
 
     @GetMapping("/internal/ai/users")

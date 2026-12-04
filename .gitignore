@@ -64,3 +64,9 @@ reports/
 
 # Local TLS private keys and certificate-authority material
 /.local/https/
+
+# Private database snapshots
+/.local/backups/
+
+# Generated synthetic AI corpora (large local artifacts)
+.local/ai-training/

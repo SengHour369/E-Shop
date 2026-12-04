@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Actual inventory quantity updated",
+    "Saved reason, related reference, type and notes retrieved",
+    "Saved attachment downloaded with identical bytes",
+    "Repeated reference does not apply stock twice",
+    "Stale stock rejected without a quantity change",
+    "Test stock increase restored"
+  ],
+  "reference": "ADJ-HTTPS-3fee73231e904b4a",
+  "quantityRestored": true,
+  "testedAt": "2026-10-25T12:20:47.284914+00:00"
+}

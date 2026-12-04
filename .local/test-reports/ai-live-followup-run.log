@@ -1,0 +1,1 @@
+{"checks": [{"check": "ordinal resolves a real displayed product", "passed": true, "intent": "PRODUCT_GET", "expectedProductId": 2, "actualProductId": 2}, {"check": "selected product survives the next turn", "passed": true, "intent": "PRODUCT_GET", "expectedProductId": 2, "actualProductId": 2}], "passed": true}

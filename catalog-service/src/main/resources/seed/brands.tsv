@@ -1,100 +1,30 @@
-Apple	apple
-Samsung	samsung
-Sony	sony
-LG	lg
-Panasonic	panasonic
-Philips	philips
-Lenovo	lenovo
-HP	hp
-Dell	dell
-ASUS	asus
-Acer	acer
-MSI	msi
-Microsoft	microsoft
-Google	google
-Xiaomi	xiaomi
-Huawei	huawei
-OPPO	oppo
-Vivo	vivo
-OnePlus	oneplus
-Nokia	nokia
-Motorola	motorola
-Realme	realme
-Honor	honor
-TCL	tcl
-Hisense	hisense
-Canon	canon
-Nikon	nikon
-Fujifilm	fujifilm
-GoPro	gopro
-DJI	dji
-Bose	bose
-JBL	jbl
-Sennheiser	sennheiser
-Skullcandy	skullcandy
-Beats	beats
-Anker	anker
-Logitech	logitech
-Razer	razer
-Corsair	corsair
-SteelSeries	steelseries
-Intel	intel
-AMD	amd
-NVIDIA	nvidia
-Kingston	kingston
-SanDisk	sandisk
-Western Digital	western-digital
-Seagate	seagate
-Crucial	crucial
-TP-Link	tp-link
-D-Link	d-link
-Netgear	netgear
-Ubiquiti	ubiquiti
-Epson	epson
-Brother	brother
-Ricoh	ricoh
-Nike	nike
-Adidas	adidas
-Puma	puma
-Reebok	reebok
-New Balance	new-balance
-Under Armour	under-armour
-Converse	converse
-Vans	vans
-ASICS	asics
-Skechers	skechers
-Timberland	timberland
-The North Face	the-north-face
-Columbia	columbia
-Patagonia	patagonia
-Uniqlo	uniqlo
-Zara	zara
-H and M	h-and-m
-Levis	levis
-Gap	gap
-Gucci	gucci
-Prada	prada
-Chanel	chanel
-Dior	dior
-Louis Vuitton	louis-vuitton
-Coach	coach
-Fossil	fossil
-Casio	casio
-Seiko	seiko
-Citizen	citizen
-Rolex	rolex
-IKEA	ikea
-Bosch	bosch
-KitchenAid	kitchenaid
-Dyson	dyson
-Electrolux	electrolux
-Whirlpool	whirlpool
-Tefal	tefal
-Braun	braun
-Nespresso	nespresso
-LEGO	lego
-Mattel	mattel
-Hasbro	hasbro
-Fisher-Price	fisher-price
-Nestle	nestle
-Unilever	unilever
+Nike	nike	https://www.google.com/s2/favicons?domain=nike.com&sz=128
+Adidas	adidas	https://www.google.com/s2/favicons?domain=adidas.com&sz=128
+Apple	apple	https://www.google.com/s2/favicons?domain=apple.com&sz=128
+Samsung	samsung	https://www.google.com/s2/favicons?domain=samsung.com&sz=128
+Sony	sony	https://www.google.com/s2/favicons?domain=sony.com&sz=128
+Puma	puma	https://www.google.com/s2/favicons?domain=puma.com&sz=128
+Zara	zara	https://www.google.com/s2/favicons?domain=zara.com&sz=128
+Uniqlo	uniqlo	https://www.google.com/s2/favicons?domain=uniqlo.com&sz=128
+LG	lg	https://www.google.com/s2/favicons?domain=lg.com&sz=128
+New Balance	new-balance	https://www.google.com/s2/favicons?domain=newbalance.com&sz=128
+Under Armour	under-armour	https://www.google.com/s2/favicons?domain=underarmour.com&sz=128
+Converse	converse	https://www.google.com/s2/favicons?domain=converse.com&sz=128
+Vans	vans	https://www.google.com/s2/favicons?domain=vans.com&sz=128
+Reebok	reebok	https://www.google.com/s2/favicons?domain=reebok.com&sz=128
+ASICS	asics	https://www.google.com/s2/favicons?domain=asics.com&sz=128
+H&M	h-and-m	https://www.google.com/s2/favicons?domain=hm.com&sz=128
+Gucci	gucci	https://www.google.com/s2/favicons?domain=gucci.com&sz=128
+Louis Vuitton	louis-vuitton	https://www.google.com/s2/favicons?domain=louisvuitton.com&sz=128
+Rolex	rolex	https://www.google.com/s2/favicons?domain=rolex.com&sz=128
+Casio	casio	https://www.google.com/s2/favicons?domain=casio.com&sz=128
+Dell	dell	https://www.google.com/s2/favicons?domain=dell.com&sz=128
+HP	hp	https://www.google.com/s2/favicons?domain=hp.com&sz=128
+Lenovo	lenovo	https://www.google.com/s2/favicons?domain=lenovo.com&sz=128
+ASUS	asus	https://www.google.com/s2/favicons?domain=asus.com&sz=128
+Acer	acer	https://www.google.com/s2/favicons?domain=acer.com&sz=128
+Microsoft	microsoft	https://www.google.com/s2/favicons?domain=microsoft.com&sz=128
+Xiaomi	xiaomi	https://www.google.com/s2/favicons?domain=mi.com&sz=128
+Huawei	huawei	https://www.google.com/s2/favicons?domain=huawei.com&sz=128
+Canon	canon	https://www.google.com/s2/favicons?domain=canon.com&sz=128
+JBL	jbl	https://www.google.com/s2/favicons?domain=jbl.com&sz=128

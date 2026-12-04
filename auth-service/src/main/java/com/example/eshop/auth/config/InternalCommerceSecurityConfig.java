@@ -16,19 +16,39 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 /** Internal commerce callers are signed machine identities, not customer accounts. */
 @Configuration
 public class InternalCommerceSecurityConfig {
+
     @Bean
     @Order(2)
-    SecurityFilterChain commerceSecurity(HttpSecurity http, JwtTokenValidator validator,
-            JwtProperties jwt, AuditSecurityHandlers handlers) throws Exception {
-        return http.securityMatcher("/internal/commerce/**")
+    SecurityFilterChain commerceSecurity(
+            HttpSecurity http,
+            JwtTokenValidator validator,
+            JwtProperties jwt,
+            AuditSecurityHandlers handlers
+    ) throws Exception {
+        return http
+                .securityMatcher("/internal/commerce/**")
                 .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
-                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(a -> a.anyRequest().hasAuthority("SERVICE_ORDER"))
+                .sessionManagement(s ->
+                        s.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
+                .authorizeHttpRequests(a ->
+                        a.anyRequest().hasAuthority("SERVICE_ORDER")
+                )
                 .exceptionHandling(e -> e
-                        .authenticationEntryPoint((r, s, x) -> handlers.reject(r, s, 401))
-                        .accessDeniedHandler((r, s, x) -> handlers.reject(r, s, 403)))
-                .addFilterBefore(new JwtAuthFilter(validator, jwt), UsernamePasswordAuthenticationFilter.class)
+                        .authenticationEntryPoint((r, s, x) ->
+                                handlers.reject(r, s, 401)
+                        )
+                        .accessDeniedHandler((r, s, x) ->
+                                handlers.reject(r, s, 403)
+                        )
+                )
+                .addFilterBefore(
+                        new JwtAuthFilter(validator, jwt),
+                        UsernamePasswordAuthenticationFilter.class
+                )
                 .build();
     }
 }

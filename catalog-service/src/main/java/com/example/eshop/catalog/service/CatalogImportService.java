@@ -49,6 +49,33 @@ public class CatalogImportService {
     private final ProductAttributeRepository productAttributes;
     private final ProductAttributeValueRepository attributeValues;
 
+    private String productCategoryKey(Map<String,String> values) {
+        return values.containsKey("brandLogoId") ? "CATEGORY:"+values.get("categoryId")+":BRAND:"+values.get("brandLogoId") : values.get("subCategoryId");
+    }
+
+    private Long productSubcategory(Map<String,String> values, boolean create, List<String> errors) {
+        if (!values.containsKey("brandLogoId")) {
+            long id=Long.parseLong(values.get("subCategoryId"));
+            if(subcategories.findById(id).isEmpty()) errors.add("MISSING_CATEGORY");
+            return id;
+        }
+        var category=em.find(com.example.eshop.catalog.model.Category.class,Long.valueOf(values.get("categoryId")));
+        var brand=em.find(com.example.eshop.catalog.model.BrandLogo.class,Long.valueOf(values.get("brandLogoId")));
+        if(category==null || Boolean.TRUE.equals(category.getDeleted()) || !Boolean.TRUE.equals(category.getStatus())) errors.add("MISSING_CATEGORY");
+        if(brand==null) errors.add("MISSING_BRAND");
+        if(category==null || brand==null || !errors.isEmpty()) {
+            if(create) throw new ResponseStatusException(HttpStatus.CONFLICT,"Category or brand is unavailable");
+            return null;
+        }
+        if(create) em.lock(category,jakarta.persistence.LockModeType.PESSIMISTIC_WRITE);
+        var matches=subcategories.findByCategoryId(category.getId()).stream().filter(sub->!Boolean.TRUE.equals(sub.getDeleted()) && sub.getName().equalsIgnoreCase(brand.getName())).toList();
+        if(!matches.isEmpty()) return matches.get(0).getId();
+        if(!create) return null;
+        var sub=new com.example.eshop.catalog.model.SubCategory();sub.setName(brand.getName());sub.setCategory(category);sub.setStatus(true);sub.setDeleted(false);
+        var image=new com.example.eshop.catalog.model.Image();image.setUrl(brand.getUrl());sub.setImage(image);
+        return subcategories.saveAndFlush(sub).getId();
+    }
+
     private void authorize(Row row, boolean execute) {
         if (row == null
                 || row.tool() == null
@@ -165,9 +192,8 @@ public class CatalogImportService {
                 var entity=products.findByIdNotDeleted(id);
                 if(entity.isEmpty())errors.add("UNKNOWN_PRODUCT");
                 else if(entity.get().getVersion()!=Long.parseLong(v.get("expectedVersion")))errors.add("STALE_RESOURCE_VERSION");
-                long category=Long.parseLong(v.get("subCategoryId"));
-                if(subcategories.findById(category).isEmpty())errors.add("MISSING_CATEGORY");
-                if(products.existsImportDuplicateExcept(v.get("name").trim(),category,id))errors.add("DUPLICATE_PRODUCT");
+                Long category=productSubcategory(v,false,errors);
+                if(category!=null && products.existsImportDuplicateExcept(v.get("name").trim(),category,id))errors.add("DUPLICATE_PRODUCT");
             }
             case BRANCH_BULK_CREATE -> {
                 duplicate = "BRANCH:" + BranchService.key(v.get("name"));
@@ -177,23 +203,9 @@ public class CatalogImportService {
                 }
             }
             case PRODUCT_BULK_CREATE -> {
-                duplicate = "PRODUCT:"
-                        + v.get("subCategoryId")
-                        + ":"
-                        + v.get("name").trim().toLowerCase(Locale.ROOT);
-
-                if (subcategories.findById(
-                        Long.parseLong(v.get("subCategoryId"))
-                ).isEmpty()) {
-                    errors.add("MISSING_CATEGORY");
-                }
-
-                if (products.existsImportDuplicate(
-                        v.get("name").trim(),
-                        Long.parseLong(v.get("subCategoryId"))
-                )) {
-                    errors.add("DUPLICATE_PRODUCT");
-                }
+                duplicate = "PRODUCT:" + productCategoryKey(v) + ":" + v.get("name").trim().toLowerCase(Locale.ROOT);
+                Long category=productSubcategory(v,false,errors);
+                if(category!=null && products.existsImportDuplicate(v.get("name").trim(),category)) errors.add("DUPLICATE_PRODUCT");
             }
             case CATEGORY_BULK_CREATE -> {
                 duplicate = "CATEGORY:"
@@ -387,13 +399,13 @@ public class CatalogImportService {
         switch (row.tool()) {
             case CATEGORY_BULK_UPDATE -> { keys.add("CATEGORY_ID:"+data.get("id")); keys.add("CATEGORY:"+data.get("name").toLowerCase(Locale.ROOT)); }
             case BRANCH_BULK_UPDATE -> { keys.add("BRANCH_ID:"+data.get("id")); keys.add("BRANCH:"+BranchService.key(data.get("name"))); }
-            case PRODUCT_BULK_UPDATE -> { keys.add("PRODUCT_ID:"+data.get("id")); keys.add("PRODUCT:"+data.get("subCategoryId")+":"+data.get("name").trim().toLowerCase(Locale.ROOT)); }
+            case PRODUCT_BULK_UPDATE -> { keys.add("PRODUCT_ID:"+data.get("id")); keys.add("PRODUCT:"+productCategoryKey(data)+":"+data.get("name").trim().toLowerCase(Locale.ROOT)); }
             case BRANCH_BULK_CREATE ->
                     keys.add("BRANCH:" + BranchService.key(data.get("name")));
             case PRODUCT_BULK_CREATE ->
                     keys.add(
                             "PRODUCT:"
-                                    + data.get("subCategoryId")
+                                    + productCategoryKey(data)
                                     + ":"
                                     + data.get("name")
                                     .trim()
@@ -458,7 +470,7 @@ public class CatalogImportService {
             case PRODUCT_BULK_UPDATE -> {
                 id=v.get("id");
                 productService.updateProduct(Long.valueOf(id),ProductRequest.builder().name(v.get("name").trim()).description(v.get("description"))
-                        .subCategoryId(Long.valueOf(v.get("subCategoryId"))).isActive(Boolean.valueOf(v.get("isActive"))).skus(approvedSkus(row)).build(),
+                        .subCategoryId(productSubcategory(v,true,new ArrayList<>())).isActive(Boolean.valueOf(v.get("isActive"))).skus(approvedSkus(row)).build(),
                         v.getOrDefault("imageIds", "").isBlank()?List.of():verifiedImages(row,files),List.of());
                 em.lock(products.findByIdNotDeleted(Long.valueOf(id)).orElseThrow(),jakarta.persistence.LockModeType.OPTIMISTIC_FORCE_INCREMENT);
             }
@@ -473,7 +485,7 @@ public class CatalogImportService {
                 ProductRequest request = ProductRequest.builder()
                         .name(v.get("name").trim())
                         .description(v.get("description"))
-                        .subCategoryId(Long.valueOf(v.get("subCategoryId")))
+                        .subCategoryId(productSubcategory(v,true,new ArrayList<>()))
                         .isActive(Boolean.valueOf(v.get("isActive")))
                         .skus(approvedSkus(row))
                         .build();

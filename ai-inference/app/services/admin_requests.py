@@ -10,8 +10,8 @@ _READS = {
     'ADMIN_USER_LIST': ('show users', 'list users', 'show customers', 'បង្ហាញអ្នកប្រើប្រាស់', 'បង្ហាញអតិថិជន'),
     'ADMIN_ORDER_SUMMARY': ('show order counts', 'order summary', 'សង្ខេបការបញ្ជាទិញ'),
     'INVENTORY_LOW_STOCK': ('show low stock', 'list low stock products', 'បង្ហាញផលិតផលជិតអស់ស្តុក', 'មើលស្តុកតិច'),
-    'ADMIN_TOOL_LIST': ('show available tools', 'list available service apis', 'បង្ហាញមុខងារដែលអាចប្រើបាន'),
-    'ADMIN_SERVICE_STATUS': ('show admin service status', 'admin service status'),
+    'ADMIN_TOOL_LIST': ('show available tools', 'show all available ai tools', 'list tools', 'show tools', 'បង្ហាញឧបករណ៍ AI', 'list available service apis', 'បង្ហាញមុខងារដែលអាចប្រើបាន'),
+    'ADMIN_SERVICE_STATUS': ('show admin service status', 'admin service status', 'show all available services and their status', 'show all services', 'list services', 'show services', 'service status', 'show service status', 'បង្ហាញសេវាកម្ម', 'បង្ហាញស្ថានភាពសេវាកម្ម'),
 }
 
 def extract_admin_read(message: str, tools: list[ToolDefinition]) -> tuple[str, dict] | None:

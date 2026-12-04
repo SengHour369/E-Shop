@@ -1,0 +1,23 @@
+[
+  {
+    "tool": "ADMIN_TOOL_LIST",
+    "http": 200,
+    "status": "SUCCESS",
+    "errorCode": null,
+    "rows": 42
+  },
+  {
+    "tool": "PRODUCT_SEARCH",
+    "http": 200,
+    "status": "SUCCESS",
+    "errorCode": null,
+    "rows": 0
+  },
+  {
+    "tool": "ADMIN_SERVICE_STATUS",
+    "http": 200,
+    "status": "SUCCESS",
+    "errorCode": null,
+    "rows": null
+  }
+]

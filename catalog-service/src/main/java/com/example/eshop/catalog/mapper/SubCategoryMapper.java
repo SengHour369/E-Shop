@@ -20,7 +20,7 @@ public class SubCategoryMapper {
         return SubCategory.builder()
                 .name(request.getName())
                 .description(request.getDescription())
-                .status(request.getStatus())
+                .status(request.getStatus() == null ? true : request.getStatus())
                 .deleted(false)
                 .build();
     }
@@ -58,7 +58,7 @@ public class SubCategoryMapper {
                 .id(subCategory.getId())
                 .name(subCategory.getName())
                 .description(subCategory.getDescription())
-                .Status(true)
+                .Status(subCategory.getStatus())
                 .CategoryId(subCategory.getCategory() != null ? subCategory.getCategory().getId() : null)
                 .createdAt(subCategory.getCreatedAt())
                 .updatedAt(subCategory.getUpdatedAt())
@@ -115,6 +115,9 @@ public class SubCategoryMapper {
         }
         if (request.getDescription() != null) {
             subCategory.setDescription(request.getDescription());
+        }
+        if (request.getStatus() != null) {
+            subCategory.setStatus(request.getStatus());
         }
         if(subCategory.getImage() != null) {
             subCategory.setImage(subCategory.getImage());

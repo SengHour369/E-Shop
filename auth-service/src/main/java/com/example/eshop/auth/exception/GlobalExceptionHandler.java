@@ -1,6 +1,6 @@
 package com.example.eshop.auth.exception;
 
-import com.example.eshop.auth.dto.response.ErrorResponse;
+
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;

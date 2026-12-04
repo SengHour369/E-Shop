@@ -8,6 +8,11 @@ import org.springframework.web.bind.annotation.RequestHeader;
 
 @FeignClient(name = "order-service")
 public interface OrderToolClient {
+    @GetMapping("/internal/ai/refunds")
+    JsonNode refunds(@RequestHeader("Authorization") String bearer);
+    @GetMapping("/internal/ai/refunds/admin")
+    JsonNode adminRefunds(@RequestHeader("Authorization") String bearer);
+
 
     @GetMapping("/internal/ai/shopping/cart")
     JsonNode cart(@RequestHeader("Authorization") String token);

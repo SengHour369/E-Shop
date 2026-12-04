@@ -170,11 +170,11 @@ public class AiController {
                 bearer
         );
 
-        if ("UNCERTAIN_INTENT".equals(result.errorCode())
+        if ((!AiConversationRouting.asksLiveData(request.message()) || AiConversationRouting.asksGuidance(request.message())) && ("UNCERTAIN_INTENT".equals(result.errorCode())
                 || "UNKNOWN_INTENT".equals(result.errorCode())
                 || "MISSING_PARAMETER".equals(result.errorCode())
                 || result.intent() == com.example.eshop.ai.enums.AiIntent.UNKNOWN
-                && result.status() == AiExecutionStatus.NEEDS_INPUT) {
+                && result.status() == AiExecutionStatus.NEEDS_INPUT)) {
             return conversational(conversationId, administrator, request);
         }
 
@@ -190,7 +190,7 @@ public class AiController {
         var response = presenter.present(
                 conversationId,
                 administrator,
-                request.language(),
+                request.message().codePoints().anyMatch(c -> c >= 0x1780 && c <= 0x17ff) ? "km" : request.language(),
                 result
         );
 

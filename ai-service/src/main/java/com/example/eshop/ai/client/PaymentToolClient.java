@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @FeignClient(name = "payment-service")
 public interface PaymentToolClient {
+    @GetMapping("/internal/ai/payments/mine")
+    JsonNode history(@RequestHeader("Authorization") String bearer);
     @GetMapping("/api/v1/payments/orders/{orderId}/qr")
     JsonNode orderQr(@RequestHeader("Authorization") String token, @PathVariable("orderId") long id);
 

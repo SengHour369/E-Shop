@@ -43,6 +43,9 @@ public class AiInferenceClient implements AiProviderClient {
     private static final Pattern SAFE_ID = Pattern.compile("[A-Za-z0-9._:-]{1,128}");
     private static final String UNAVAILABLE = "AI intent detection is unavailable. Please try again later.";
 
+    @Autowired(required = false)
+    private com.example.eshop.ai.service.AiSeedReferenceService seedReferences;
+
     private final ObjectMapper mapper;
     private final URI endpoint;
     private final Duration requestTimeout;
@@ -93,9 +96,14 @@ public class AiInferenceClient implements AiProviderClient {
     }
 
     private HttpRequest request(String message, List<AiToolDefinition> allowed) throws Exception {
-        String body = mapper.writeValueAsString(Map.of(
-                "message", message,
-                "tools", toolPayloads(allowed)));
+        Map<String,Object> payload = new LinkedHashMap<>();
+        payload.put("message", message);
+        payload.put("tools", toolPayloads(allowed));
+        if (seedReferences != null) {
+            var found=seedReferences.retrieve(message, null);
+            if (!found.isEmpty()) payload.put("examples", found);
+        }
+        String body = mapper.writeValueAsString(payload);
         HttpRequest.Builder builder = HttpRequest.newBuilder(endpoint)
                 .timeout(requestTimeout)
                 .header("Content-Type", "application/json")

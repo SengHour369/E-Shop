@@ -5,7 +5,7 @@ import lombok.Setter;
 import java.time.Instant;
 import java.util.UUID;
 
-@Entity @Table(name="ai_workflow_run_steps",uniqueConstraints=@UniqueConstraint(columnNames={"run_id","position"})) @Getter @Setter
+@Entity @Table(name="ai_workflow_run_steps" ,uniqueConstraints=@UniqueConstraint(columnNames={"run_id","position"})) @Getter @Setter
 public class WorkflowRunStep {
  @Id private UUID id;
  @Column(nullable=false) private UUID runId;

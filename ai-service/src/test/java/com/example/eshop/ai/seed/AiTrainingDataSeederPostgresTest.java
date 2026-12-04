@@ -36,6 +36,19 @@ class AiTrainingDataSeederPostgresTest {
             assertThat(jdbc.queryForObject("SELECT count(*) FROM ai_training.examples WHERE dataset_id=? AND language='km'",Long.class,dataset)).isEqualTo(1100);
         } finally { cleanup(jdbc,code); }
     }
+    @Test void expandedCheckpointAcceptsOneHundredMillionButRejectsOverflow() {
+        var jdbc = new JdbcTemplate(source());
+        String code = "seeder-limit-" + UUID.randomUUID();
+        try {
+            assertThat(new AiTrainingDataSeeder(jdbc,2,2).seed(code)).isEqualTo(2);
+            UUID dataset = jdbc.queryForObject("SELECT id FROM ai_training.datasets WHERE code=?", UUID.class,code);
+            jdbc.update("UPDATE ai_training.seed_progress SET target_count=100000000 WHERE dataset_id=?", dataset);
+            assertThat(jdbc.queryForObject("SELECT target_count FROM ai_training.seed_progress WHERE dataset_id=?",Integer.class,dataset)).isEqualTo(100000000);
+            assertThatThrownBy(() -> jdbc.update("UPDATE ai_training.seed_progress SET target_count=100000002 WHERE dataset_id=?", dataset))
+                .isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM ai_training.examples WHERE dataset_id=?",Long.class,dataset)).isEqualTo(2);
+        } finally { cleanup(jdbc,code); }
+    }
     @Test void failureRollsBackCurrentBatchButRetainsCommittedCheckpoint() {
         var source = source();
         var updates = new AtomicInteger();

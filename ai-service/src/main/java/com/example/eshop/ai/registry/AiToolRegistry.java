@@ -53,6 +53,18 @@ public class AiToolRegistry {
 
     public AiToolRegistry(LivePermissionService permissions) {
         this.permissions = permissions;
+        read(AiIntent.MY_REFUNDS, "Read the caller's actual refund requests, amounts and settlement status", "order-service", "/internal/ai/refunds", AUTHENTICATED, Map.of());
+        read(AiIntent.ADMIN_REFUNDS, "Read refund requests and statuses across customers, when authorized", "order-service", "/internal/ai/refunds/admin", "RETURN_VIEW_ALL", Map.of());
+
+        read(AiIntent.READ_BATCH, "Answer multi-service questions by executing up to four authorized READ_ONLY tools. requestsJson is a JSON array encoded as a string, each entry {tool: registered intent name, parameters: object}. Never include writes or nested READ_BATCH. Only use names from the supplied catalog.", "ai-service", "read-batch", PUBLIC, Map.of("requestsJson", parameter("string",true)));
+
+        read(AiIntent.PRODUCT_LIST, "Browse ALL active products with names, descriptions, SKU prices, attributes, stock and promotions. Optional query filters by brand/category/name; page starts at 1, size at most 50.", "catalog-service", "/internal/ai/catalog/products", PUBLIC,
+                Map.of("query", parameter("string", false), "page", parameter("integer", false), "size", parameter("integer", false)));
+        read(AiIntent.CATALOG_METADATA, "List live categories, subcategories and brands, including IDs and descriptions", "catalog-service", "/internal/ai/catalog/metadata", PUBLIC, Map.of());
+        read(AiIntent.MY_PROFILE, "Read the signed-in user's own username, roles and current permissions", "auth-service", "/internal/ai/profile", AUTHENTICATED, Map.of());
+        read(AiIntent.MY_PAYMENTS, "Read the signed-in user's latest payments and verified transaction statuses; no payment ID needed", "payment-service", "/internal/ai/payments/mine", AUTHENTICATED, Map.of());
+        read(AiIntent.MY_COMMERCE_OVERVIEW, "Combine the signed-in user's orders, payments, returns and notifications from all four live APIs. Report each unavailable source separately.", "ai-service", "commerce-overview", AUTHENTICATED, Map.of());
+
         read(
                 AiIntent.ADMIN_TOOL_LIST,
                 "List every enabled operation this admin is currently permitted to use, "
@@ -65,9 +77,9 @@ public class AiToolRegistry {
         );
         read(
                 AiIntent.ADMIN_SERVICE_STATUS,
-                "Read current admin-service monitor status; no system changes",
+                "Read live discovered microservice names, descriptions and health status; no system changes",
                 "admin-service",
-                "/api/v1/admin/monitor",
+                "/api/v1/admin/monitor/services",
                 "ADMINISTRATOR",
                 Map.of()
         );
@@ -561,12 +573,12 @@ public class AiToolRegistry {
         );
         read(
                 AiIntent.ADMIN_AUDIT_LOG,
-                "Find latest 20 AI-service audit records by explicit requestId; "
+                "Read latest 20 AI execution audit records, optionally filtered by requestId; "
                         + "excludes raw snapshots",
                 "ai-service",
                 "audit",
                 "AUDIT_VIEW",
-                Map.of("requestId", parameter("string", true))
+                Map.of("requestId", parameter("string", false))
         );
     }
 
@@ -843,7 +855,9 @@ public class AiToolRegistry {
         long minimum = "threshold".equals(key) ? 0 : 1;
         boolean aboveMaximum =
                 ("threshold".equals(key) && number > MAX_THRESHOLD)
-                        || ("quantity".equals(key) && number > 999);
+                        || ("quantity".equals(key) && number > 999)
+                        || ("page".equals(key) && number > 100000)
+                        || ("size".equals(key) && number > 50);
 
         if (number < minimum || aboveMaximum) {
             throw invalid("Invalid " + key + ".");
@@ -877,7 +891,7 @@ public class AiToolRegistry {
 
         if (text.isBlank()
                 || text.length() > (
-                "valuesJson".equals(key)
+                ("valuesJson".equals(key) || "requestsJson".equals(key))
                         ? 4000
                         : MAX_TEXT_LENGTH
         )

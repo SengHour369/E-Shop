@@ -13,6 +13,11 @@ import java.util.Map;
 
 @FeignClient(name = "catalog-service")
 public interface CatalogToolClient {
+    @GetMapping("/internal/ai/catalog/products")
+    JsonNode browse(@RequestHeader(value="Authorization",required=false) String bearer, @RequestParam(value="query",required=false) String query, @RequestParam("page") int page, @RequestParam("size") int size);
+    @GetMapping("/internal/ai/catalog/metadata")
+    JsonNode metadata(@RequestHeader(value="Authorization",required=false) String bearer);
+
     @GetMapping("/api/v1/admin/promotions")
     JsonNode promotions(@RequestHeader("Authorization") String bearer,@RequestParam(value="status",required=false) String status,@RequestParam("page") int page,@RequestParam("size") int size);
     @GetMapping("/api/v1/admin/promotions/{id}/skus")

@@ -12,11 +12,18 @@ import java.time.Instant;
 
 @RestController @RequestMapping("/api/ai/admin/workflows") @RequiredArgsConstructor
 public class WorkflowTriggerController {
- private final WorkflowPublicationService publications;private final WorkflowPublishedRepository versions;
- private final WorkflowTriggerRepository triggers;private final WorkflowTriggerJobRepository jobs;
- private final WorkflowAuthorizationClient authorization;private final WorkflowTriggerStore store;
- private final AiToolRegistry registry;private final WorkflowRunRepository runs;private final WorkflowRunLedger ledger;
- @GetMapping("/{workflowId}/trigger") public WorkflowTrigger current(@PathVariable UUID workflowId){publications.list(workflowId);return triggers.findByWorkflowIdAndOwnerId(workflowId,publications.actor()).orElse(null);}
+ private final WorkflowPublicationService publications;
+ private final WorkflowPublishedRepository versions;
+ private final WorkflowTriggerRepository triggers;
+ private final WorkflowTriggerJobRepository jobs;
+ private final WorkflowAuthorizationClient authorization;
+ private final WorkflowTriggerStore store;
+ private final AiToolRegistry registry;
+ private final WorkflowRunRepository runs;
+ private final WorkflowRunLedger ledger;
+ @GetMapping("/{workflowId}/trigger")
+ public WorkflowTrigger current(@PathVariable UUID workflowId){publications.list(workflowId);
+  return triggers.findByWorkflowIdAndOwnerId(workflowId,publications.actor()).orElse(null);}
  @GetMapping("/triggers") public List<WorkflowTrigger> list(){return triggers.findByOwnerIdOrderByActivatedAtDesc(publications.actor());}
  @PostMapping("/versions/{id}/activate-trigger") public WorkflowTrigger activate(@PathVariable UUID id,@RequestHeader("Authorization")String bearer){
   long owner=publications.actor();var version=versions.findByIdAndOwnerId(id,owner).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Published version not found"));

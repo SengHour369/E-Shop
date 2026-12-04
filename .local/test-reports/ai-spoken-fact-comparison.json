@@ -1,0 +1,84 @@
+{
+  "products": [
+    {
+      "productId": 1,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 2,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 3,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 4,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 5,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 6,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 7,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 8,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 9,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 10,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 11,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    },
+    {
+      "productId": 12,
+      "nameMatched": true,
+      "priceRangeMatched": true
+    }
+  ],
+  "quotedOrders": [
+    {
+      "orderId": 16,
+      "statusMatched": true,
+      "totalMatched": true
+    },
+    {
+      "orderId": 15,
+      "statusMatched": true,
+      "totalMatched": true
+    },
+    {
+      "orderId": 12,
+      "statusMatched": true,
+      "totalMatched": true
+    }
+  ],
+  "orderCountMatched": true,
+  "paymentCountMatched": true,
+  "allMatched": true
+}
